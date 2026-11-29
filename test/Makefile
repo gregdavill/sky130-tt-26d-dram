@@ -6,12 +6,16 @@ SIM ?= icarus
 FST ?= -fst # Use more efficient FST format
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(PWD)/../src
-PROJECT_SOURCES = project.v
+PROJECT_SOURCES = tt_um_dram3t.v
+
+# The behavioural model replaces the DRAM macro in both runs.
+VERILOG_SOURCES += $(PWD)/dram_model.v
 
 ifneq ($(GATES),yes)
 
-# RTL simulation:
+# RTL simulation (sc_hd_models.v: the word line driver cells, no PDK needed):
 SIM_BUILD				= sim_build/rtl
+VERILOG_SOURCES += $(PWD)/sc_hd_models.v
 VERILOG_SOURCES += $(addprefix $(SRC_DIR)/,$(PROJECT_SOURCES))
 
 else

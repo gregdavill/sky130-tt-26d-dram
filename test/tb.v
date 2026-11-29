@@ -1,8 +1,9 @@
 `default_nettype none
 `timescale 1ns / 1ps
 
-/* This testbench just instantiates the module and makes some convenient wires
-   that can be driven / tested by the cocotb test.py.
+/* This testbench instantiates the module with the behavioural DRAM macro model
+   (dram_model.v) and makes some convenient wires that can be driven / tested by the
+   cocotb test.py.
 */
 module tb ();
 
@@ -27,8 +28,7 @@ module tb ();
   wire VGND = 1'b0;
 `endif
 
-  // Replace tt_um_example with your module name:
-  tt_um_example user_project (
+  tt_um_dram3t user_project (
 
       // Include power ports for the Gate Level test:
 `ifdef GL_TEST
@@ -45,5 +45,12 @@ module tb ();
       .clk    (clk),      // clock
       .rst_n  (rst_n)     // not reset
   );
+
+  // '1's the macro model has lost to decay and that a read then returned as '0'
+`ifdef GL_TEST
+  wire [31:0] dram_decayed = user_project.\u_periph.u_dram .decayed_reads;
+`else
+  wire [31:0] dram_decayed = user_project.u_periph.u_dram.decayed_reads;
+`endif
 
 endmodule

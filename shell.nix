@@ -33,6 +33,7 @@ pkgs.mkShell {
       uv sync --project c4m-pdk-sky130 --frozen --group dev --no-group fixeddeps
       uv pip install --python .venv/bin/python -e ./c4m-flexmem --no-deps
       uv pip install --python .venv/bin/python -e ./c4m-pdk-sky130 --no-deps
+      uv pip install --python .venv/bin/python -r test/requirements.txt
     fi
     source .venv/bin/activate
     [ -d ${pkgs.klayout}/Applications ] && export PATH=${pkgs.klayout}/Applications/klayout.app/Contents/MacOS:$PATH

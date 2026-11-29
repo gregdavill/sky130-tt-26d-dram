@@ -1,47 +1,17 @@
-# Sample testbench for a Tiny Tapeout project
+# Tests
 
-This is a sample testbench for a Tiny Tapeout project. It uses [cocotb](https://docs.cocotb.org/en/stable/) to drive the DUT and check the outputs.
-See below to get started or for more information, check the [website](https://tinytapeout.com/hdl/testing/).
+cocotb tests (`test.py`) of `tt_um_dram3t` through its register interface. `tb.v` wraps
+the design and `dram_model.v` stands in for the DRAM macro: every bit gets its own
+retention time between 20 and 45 us, so the decay and retention tests finish in
+microseconds of simulated time.
 
-## Setting up
+The RTL run models the sky130_fd_sc_hd word line driver cells in `sc_hd_models.v`. The
+gate level run reads the PDK cell models from `PDK_ROOT`, which the nix shell sets.
 
-1. Edit [Makefile](Makefile) and modify `PROJECT_SOURCES` to point to your Verilog files.
-2. Edit [tb.v](tb.v) and replace `tt_um_example` with your module name.
+    make -B                 # RTL
+    make -B GATES=yes       # gate level, on gate_level_netlist.v
 
-## How to run
+For the gate level run, copy the hardened netlist (`tt_submission/tt_um_dram3t.v`) to
+`gate_level_netlist.v`. The GDS workflow does this in CI.
 
-To run the RTL simulation:
-
-```sh
-make -B
-```
-
-To run gatelevel simulation, first harden your project and copy `../runs/wokwi/results/final/verilog/gl/{your_module_name}.v` to `gate_level_netlist.v`.
-
-Then run:
-
-```sh
-make -B GATES=yes
-```
-
-If you wish to save the waveform in VCD format instead of FST format, edit tb.v to use `$dumpfile("tb.vcd");` and then run:
-
-```sh
-make -B FST=
-```
-
-This will generate `tb.vcd` instead of `tb.fst`.
-
-## How to view the waveform file
-
-Using GTKWave
-
-```sh
-gtkwave tb.fst tb.gtkw
-```
-
-Using Surfer
-
-```sh
-surfer tb.fst
-```
+View the waveform with `gtkwave tb.fst tb.gtkw` or `surfer tb.fst`.
