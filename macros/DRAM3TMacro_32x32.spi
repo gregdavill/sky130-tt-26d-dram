@@ -1,0 +1,639 @@
+* DRAM3TMacro_32x32: DRAM core + sky130_fd_sc_hd column periphery
+.include /Users/greg/projects/experiments/sky130-tt-dram/pdk/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice
+* DRAM3T_lib
+* DRAM3TCore_32x32
+
+* Device subcircuits
+*
+
+* Library cells
+*
+.subckt DRAM3TPair wwl[0] rwl[0] wwl[1] rwl[1] wbl rbl vss
+Xw0 wbl wwl[0] sn0 vss sky130_fd_pr__nfet_01v8 l=0.15 w=0.42
+Xa0 rbl rwl[0] x0 vss sky130_fd_pr__nfet_01v8 l=0.15 w=0.42
+Xr0 x0 sn0 vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=0.42
+Xw1 wbl wwl[1] sn1 vss sky130_fd_pr__nfet_01v8 l=0.15 w=0.42
+Xa1 rbl rwl[1] x1 vss sky130_fd_pr__nfet_01v8 l=0.15 w=0.42
+Xr1 x1 sn1 vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=0.42
+.ends DRAM3TPair
+
+.subckt DRAM3TArray_32X32 wwl[0] rwl[0] wwl[1] rwl[1] wwl[2] rwl[2] wwl[3] rwl[3] wwl[4] rwl[4] wwl[5] rwl[5] wwl[6] rwl[6] wwl[7] rwl[7] wwl[8] rwl[8] wwl[9] rwl[9] wwl[10] rwl[10] wwl[11] rwl[11] wwl[12] rwl[12] wwl[13] rwl[13] wwl[14] rwl[14] wwl[15] rwl[15] wwl[16] rwl[16] wwl[17] rwl[17] wwl[18] rwl[18] wwl[19] rwl[19] wwl[20] rwl[20] wwl[21] rwl[21] wwl[22] rwl[22] wwl[23] rwl[23] wwl[24] rwl[24] wwl[25] rwl[25] wwl[26] rwl[26] wwl[27] rwl[27] wwl[28] rwl[28] wwl[29] rwl[29] wwl[30] rwl[30] wwl[31] rwl[31] wbl[0] rbl[0] wbl[1] rbl[1] wbl[2] rbl[2] wbl[3] rbl[3] wbl[4] rbl[4] wbl[5] rbl[5] wbl[6] rbl[6] wbl[7] rbl[7] wbl[8] rbl[8] wbl[9] rbl[9] wbl[10] rbl[10] wbl[11] rbl[11] wbl[12] rbl[12] wbl[13] rbl[13] wbl[14] rbl[14] wbl[15] rbl[15] wbl[16] rbl[16] wbl[17] rbl[17] wbl[18] rbl[18] wbl[19] rbl[19] wbl[20] rbl[20] wbl[21] rbl[21] wbl[22] rbl[22] wbl[23] rbl[23] wbl[24] rbl[24] wbl[25] rbl[25] wbl[26] rbl[26] wbl[27] rbl[27] wbl[28] rbl[28] wbl[29] rbl[29] wbl[30] rbl[30] wbl[31] rbl[31] vss
+Xp0x0 wwl[0] rwl[0] wwl[1] rwl[1] wbl[0] rbl[0] vss DRAM3TPair
+Xp0x1 wwl[0] rwl[0] wwl[1] rwl[1] wbl[1] rbl[1] vss DRAM3TPair
+Xp0x2 wwl[0] rwl[0] wwl[1] rwl[1] wbl[2] rbl[2] vss DRAM3TPair
+Xp0x3 wwl[0] rwl[0] wwl[1] rwl[1] wbl[3] rbl[3] vss DRAM3TPair
+Xp0x4 wwl[0] rwl[0] wwl[1] rwl[1] wbl[4] rbl[4] vss DRAM3TPair
+Xp0x5 wwl[0] rwl[0] wwl[1] rwl[1] wbl[5] rbl[5] vss DRAM3TPair
+Xp0x6 wwl[0] rwl[0] wwl[1] rwl[1] wbl[6] rbl[6] vss DRAM3TPair
+Xp0x7 wwl[0] rwl[0] wwl[1] rwl[1] wbl[7] rbl[7] vss DRAM3TPair
+Xp0x8 wwl[0] rwl[0] wwl[1] rwl[1] wbl[8] rbl[8] vss DRAM3TPair
+Xp0x9 wwl[0] rwl[0] wwl[1] rwl[1] wbl[9] rbl[9] vss DRAM3TPair
+Xp0x10 wwl[0] rwl[0] wwl[1] rwl[1] wbl[10] rbl[10] vss DRAM3TPair
+Xp0x11 wwl[0] rwl[0] wwl[1] rwl[1] wbl[11] rbl[11] vss DRAM3TPair
+Xp0x12 wwl[0] rwl[0] wwl[1] rwl[1] wbl[12] rbl[12] vss DRAM3TPair
+Xp0x13 wwl[0] rwl[0] wwl[1] rwl[1] wbl[13] rbl[13] vss DRAM3TPair
+Xp0x14 wwl[0] rwl[0] wwl[1] rwl[1] wbl[14] rbl[14] vss DRAM3TPair
+Xp0x15 wwl[0] rwl[0] wwl[1] rwl[1] wbl[15] rbl[15] vss DRAM3TPair
+Xp0x16 wwl[0] rwl[0] wwl[1] rwl[1] wbl[16] rbl[16] vss DRAM3TPair
+Xp0x17 wwl[0] rwl[0] wwl[1] rwl[1] wbl[17] rbl[17] vss DRAM3TPair
+Xp0x18 wwl[0] rwl[0] wwl[1] rwl[1] wbl[18] rbl[18] vss DRAM3TPair
+Xp0x19 wwl[0] rwl[0] wwl[1] rwl[1] wbl[19] rbl[19] vss DRAM3TPair
+Xp0x20 wwl[0] rwl[0] wwl[1] rwl[1] wbl[20] rbl[20] vss DRAM3TPair
+Xp0x21 wwl[0] rwl[0] wwl[1] rwl[1] wbl[21] rbl[21] vss DRAM3TPair
+Xp0x22 wwl[0] rwl[0] wwl[1] rwl[1] wbl[22] rbl[22] vss DRAM3TPair
+Xp0x23 wwl[0] rwl[0] wwl[1] rwl[1] wbl[23] rbl[23] vss DRAM3TPair
+Xp0x24 wwl[0] rwl[0] wwl[1] rwl[1] wbl[24] rbl[24] vss DRAM3TPair
+Xp0x25 wwl[0] rwl[0] wwl[1] rwl[1] wbl[25] rbl[25] vss DRAM3TPair
+Xp0x26 wwl[0] rwl[0] wwl[1] rwl[1] wbl[26] rbl[26] vss DRAM3TPair
+Xp0x27 wwl[0] rwl[0] wwl[1] rwl[1] wbl[27] rbl[27] vss DRAM3TPair
+Xp0x28 wwl[0] rwl[0] wwl[1] rwl[1] wbl[28] rbl[28] vss DRAM3TPair
+Xp0x29 wwl[0] rwl[0] wwl[1] rwl[1] wbl[29] rbl[29] vss DRAM3TPair
+Xp0x30 wwl[0] rwl[0] wwl[1] rwl[1] wbl[30] rbl[30] vss DRAM3TPair
+Xp0x31 wwl[0] rwl[0] wwl[1] rwl[1] wbl[31] rbl[31] vss DRAM3TPair
+Xp1x0 wwl[2] rwl[2] wwl[3] rwl[3] wbl[0] rbl[0] vss DRAM3TPair
+Xp1x1 wwl[2] rwl[2] wwl[3] rwl[3] wbl[1] rbl[1] vss DRAM3TPair
+Xp1x2 wwl[2] rwl[2] wwl[3] rwl[3] wbl[2] rbl[2] vss DRAM3TPair
+Xp1x3 wwl[2] rwl[2] wwl[3] rwl[3] wbl[3] rbl[3] vss DRAM3TPair
+Xp1x4 wwl[2] rwl[2] wwl[3] rwl[3] wbl[4] rbl[4] vss DRAM3TPair
+Xp1x5 wwl[2] rwl[2] wwl[3] rwl[3] wbl[5] rbl[5] vss DRAM3TPair
+Xp1x6 wwl[2] rwl[2] wwl[3] rwl[3] wbl[6] rbl[6] vss DRAM3TPair
+Xp1x7 wwl[2] rwl[2] wwl[3] rwl[3] wbl[7] rbl[7] vss DRAM3TPair
+Xp1x8 wwl[2] rwl[2] wwl[3] rwl[3] wbl[8] rbl[8] vss DRAM3TPair
+Xp1x9 wwl[2] rwl[2] wwl[3] rwl[3] wbl[9] rbl[9] vss DRAM3TPair
+Xp1x10 wwl[2] rwl[2] wwl[3] rwl[3] wbl[10] rbl[10] vss DRAM3TPair
+Xp1x11 wwl[2] rwl[2] wwl[3] rwl[3] wbl[11] rbl[11] vss DRAM3TPair
+Xp1x12 wwl[2] rwl[2] wwl[3] rwl[3] wbl[12] rbl[12] vss DRAM3TPair
+Xp1x13 wwl[2] rwl[2] wwl[3] rwl[3] wbl[13] rbl[13] vss DRAM3TPair
+Xp1x14 wwl[2] rwl[2] wwl[3] rwl[3] wbl[14] rbl[14] vss DRAM3TPair
+Xp1x15 wwl[2] rwl[2] wwl[3] rwl[3] wbl[15] rbl[15] vss DRAM3TPair
+Xp1x16 wwl[2] rwl[2] wwl[3] rwl[3] wbl[16] rbl[16] vss DRAM3TPair
+Xp1x17 wwl[2] rwl[2] wwl[3] rwl[3] wbl[17] rbl[17] vss DRAM3TPair
+Xp1x18 wwl[2] rwl[2] wwl[3] rwl[3] wbl[18] rbl[18] vss DRAM3TPair
+Xp1x19 wwl[2] rwl[2] wwl[3] rwl[3] wbl[19] rbl[19] vss DRAM3TPair
+Xp1x20 wwl[2] rwl[2] wwl[3] rwl[3] wbl[20] rbl[20] vss DRAM3TPair
+Xp1x21 wwl[2] rwl[2] wwl[3] rwl[3] wbl[21] rbl[21] vss DRAM3TPair
+Xp1x22 wwl[2] rwl[2] wwl[3] rwl[3] wbl[22] rbl[22] vss DRAM3TPair
+Xp1x23 wwl[2] rwl[2] wwl[3] rwl[3] wbl[23] rbl[23] vss DRAM3TPair
+Xp1x24 wwl[2] rwl[2] wwl[3] rwl[3] wbl[24] rbl[24] vss DRAM3TPair
+Xp1x25 wwl[2] rwl[2] wwl[3] rwl[3] wbl[25] rbl[25] vss DRAM3TPair
+Xp1x26 wwl[2] rwl[2] wwl[3] rwl[3] wbl[26] rbl[26] vss DRAM3TPair
+Xp1x27 wwl[2] rwl[2] wwl[3] rwl[3] wbl[27] rbl[27] vss DRAM3TPair
+Xp1x28 wwl[2] rwl[2] wwl[3] rwl[3] wbl[28] rbl[28] vss DRAM3TPair
+Xp1x29 wwl[2] rwl[2] wwl[3] rwl[3] wbl[29] rbl[29] vss DRAM3TPair
+Xp1x30 wwl[2] rwl[2] wwl[3] rwl[3] wbl[30] rbl[30] vss DRAM3TPair
+Xp1x31 wwl[2] rwl[2] wwl[3] rwl[3] wbl[31] rbl[31] vss DRAM3TPair
+Xp2x0 wwl[4] rwl[4] wwl[5] rwl[5] wbl[0] rbl[0] vss DRAM3TPair
+Xp2x1 wwl[4] rwl[4] wwl[5] rwl[5] wbl[1] rbl[1] vss DRAM3TPair
+Xp2x2 wwl[4] rwl[4] wwl[5] rwl[5] wbl[2] rbl[2] vss DRAM3TPair
+Xp2x3 wwl[4] rwl[4] wwl[5] rwl[5] wbl[3] rbl[3] vss DRAM3TPair
+Xp2x4 wwl[4] rwl[4] wwl[5] rwl[5] wbl[4] rbl[4] vss DRAM3TPair
+Xp2x5 wwl[4] rwl[4] wwl[5] rwl[5] wbl[5] rbl[5] vss DRAM3TPair
+Xp2x6 wwl[4] rwl[4] wwl[5] rwl[5] wbl[6] rbl[6] vss DRAM3TPair
+Xp2x7 wwl[4] rwl[4] wwl[5] rwl[5] wbl[7] rbl[7] vss DRAM3TPair
+Xp2x8 wwl[4] rwl[4] wwl[5] rwl[5] wbl[8] rbl[8] vss DRAM3TPair
+Xp2x9 wwl[4] rwl[4] wwl[5] rwl[5] wbl[9] rbl[9] vss DRAM3TPair
+Xp2x10 wwl[4] rwl[4] wwl[5] rwl[5] wbl[10] rbl[10] vss DRAM3TPair
+Xp2x11 wwl[4] rwl[4] wwl[5] rwl[5] wbl[11] rbl[11] vss DRAM3TPair
+Xp2x12 wwl[4] rwl[4] wwl[5] rwl[5] wbl[12] rbl[12] vss DRAM3TPair
+Xp2x13 wwl[4] rwl[4] wwl[5] rwl[5] wbl[13] rbl[13] vss DRAM3TPair
+Xp2x14 wwl[4] rwl[4] wwl[5] rwl[5] wbl[14] rbl[14] vss DRAM3TPair
+Xp2x15 wwl[4] rwl[4] wwl[5] rwl[5] wbl[15] rbl[15] vss DRAM3TPair
+Xp2x16 wwl[4] rwl[4] wwl[5] rwl[5] wbl[16] rbl[16] vss DRAM3TPair
+Xp2x17 wwl[4] rwl[4] wwl[5] rwl[5] wbl[17] rbl[17] vss DRAM3TPair
+Xp2x18 wwl[4] rwl[4] wwl[5] rwl[5] wbl[18] rbl[18] vss DRAM3TPair
+Xp2x19 wwl[4] rwl[4] wwl[5] rwl[5] wbl[19] rbl[19] vss DRAM3TPair
+Xp2x20 wwl[4] rwl[4] wwl[5] rwl[5] wbl[20] rbl[20] vss DRAM3TPair
+Xp2x21 wwl[4] rwl[4] wwl[5] rwl[5] wbl[21] rbl[21] vss DRAM3TPair
+Xp2x22 wwl[4] rwl[4] wwl[5] rwl[5] wbl[22] rbl[22] vss DRAM3TPair
+Xp2x23 wwl[4] rwl[4] wwl[5] rwl[5] wbl[23] rbl[23] vss DRAM3TPair
+Xp2x24 wwl[4] rwl[4] wwl[5] rwl[5] wbl[24] rbl[24] vss DRAM3TPair
+Xp2x25 wwl[4] rwl[4] wwl[5] rwl[5] wbl[25] rbl[25] vss DRAM3TPair
+Xp2x26 wwl[4] rwl[4] wwl[5] rwl[5] wbl[26] rbl[26] vss DRAM3TPair
+Xp2x27 wwl[4] rwl[4] wwl[5] rwl[5] wbl[27] rbl[27] vss DRAM3TPair
+Xp2x28 wwl[4] rwl[4] wwl[5] rwl[5] wbl[28] rbl[28] vss DRAM3TPair
+Xp2x29 wwl[4] rwl[4] wwl[5] rwl[5] wbl[29] rbl[29] vss DRAM3TPair
+Xp2x30 wwl[4] rwl[4] wwl[5] rwl[5] wbl[30] rbl[30] vss DRAM3TPair
+Xp2x31 wwl[4] rwl[4] wwl[5] rwl[5] wbl[31] rbl[31] vss DRAM3TPair
+Xp3x0 wwl[6] rwl[6] wwl[7] rwl[7] wbl[0] rbl[0] vss DRAM3TPair
+Xp3x1 wwl[6] rwl[6] wwl[7] rwl[7] wbl[1] rbl[1] vss DRAM3TPair
+Xp3x2 wwl[6] rwl[6] wwl[7] rwl[7] wbl[2] rbl[2] vss DRAM3TPair
+Xp3x3 wwl[6] rwl[6] wwl[7] rwl[7] wbl[3] rbl[3] vss DRAM3TPair
+Xp3x4 wwl[6] rwl[6] wwl[7] rwl[7] wbl[4] rbl[4] vss DRAM3TPair
+Xp3x5 wwl[6] rwl[6] wwl[7] rwl[7] wbl[5] rbl[5] vss DRAM3TPair
+Xp3x6 wwl[6] rwl[6] wwl[7] rwl[7] wbl[6] rbl[6] vss DRAM3TPair
+Xp3x7 wwl[6] rwl[6] wwl[7] rwl[7] wbl[7] rbl[7] vss DRAM3TPair
+Xp3x8 wwl[6] rwl[6] wwl[7] rwl[7] wbl[8] rbl[8] vss DRAM3TPair
+Xp3x9 wwl[6] rwl[6] wwl[7] rwl[7] wbl[9] rbl[9] vss DRAM3TPair
+Xp3x10 wwl[6] rwl[6] wwl[7] rwl[7] wbl[10] rbl[10] vss DRAM3TPair
+Xp3x11 wwl[6] rwl[6] wwl[7] rwl[7] wbl[11] rbl[11] vss DRAM3TPair
+Xp3x12 wwl[6] rwl[6] wwl[7] rwl[7] wbl[12] rbl[12] vss DRAM3TPair
+Xp3x13 wwl[6] rwl[6] wwl[7] rwl[7] wbl[13] rbl[13] vss DRAM3TPair
+Xp3x14 wwl[6] rwl[6] wwl[7] rwl[7] wbl[14] rbl[14] vss DRAM3TPair
+Xp3x15 wwl[6] rwl[6] wwl[7] rwl[7] wbl[15] rbl[15] vss DRAM3TPair
+Xp3x16 wwl[6] rwl[6] wwl[7] rwl[7] wbl[16] rbl[16] vss DRAM3TPair
+Xp3x17 wwl[6] rwl[6] wwl[7] rwl[7] wbl[17] rbl[17] vss DRAM3TPair
+Xp3x18 wwl[6] rwl[6] wwl[7] rwl[7] wbl[18] rbl[18] vss DRAM3TPair
+Xp3x19 wwl[6] rwl[6] wwl[7] rwl[7] wbl[19] rbl[19] vss DRAM3TPair
+Xp3x20 wwl[6] rwl[6] wwl[7] rwl[7] wbl[20] rbl[20] vss DRAM3TPair
+Xp3x21 wwl[6] rwl[6] wwl[7] rwl[7] wbl[21] rbl[21] vss DRAM3TPair
+Xp3x22 wwl[6] rwl[6] wwl[7] rwl[7] wbl[22] rbl[22] vss DRAM3TPair
+Xp3x23 wwl[6] rwl[6] wwl[7] rwl[7] wbl[23] rbl[23] vss DRAM3TPair
+Xp3x24 wwl[6] rwl[6] wwl[7] rwl[7] wbl[24] rbl[24] vss DRAM3TPair
+Xp3x25 wwl[6] rwl[6] wwl[7] rwl[7] wbl[25] rbl[25] vss DRAM3TPair
+Xp3x26 wwl[6] rwl[6] wwl[7] rwl[7] wbl[26] rbl[26] vss DRAM3TPair
+Xp3x27 wwl[6] rwl[6] wwl[7] rwl[7] wbl[27] rbl[27] vss DRAM3TPair
+Xp3x28 wwl[6] rwl[6] wwl[7] rwl[7] wbl[28] rbl[28] vss DRAM3TPair
+Xp3x29 wwl[6] rwl[6] wwl[7] rwl[7] wbl[29] rbl[29] vss DRAM3TPair
+Xp3x30 wwl[6] rwl[6] wwl[7] rwl[7] wbl[30] rbl[30] vss DRAM3TPair
+Xp3x31 wwl[6] rwl[6] wwl[7] rwl[7] wbl[31] rbl[31] vss DRAM3TPair
+Xp4x0 wwl[8] rwl[8] wwl[9] rwl[9] wbl[0] rbl[0] vss DRAM3TPair
+Xp4x1 wwl[8] rwl[8] wwl[9] rwl[9] wbl[1] rbl[1] vss DRAM3TPair
+Xp4x2 wwl[8] rwl[8] wwl[9] rwl[9] wbl[2] rbl[2] vss DRAM3TPair
+Xp4x3 wwl[8] rwl[8] wwl[9] rwl[9] wbl[3] rbl[3] vss DRAM3TPair
+Xp4x4 wwl[8] rwl[8] wwl[9] rwl[9] wbl[4] rbl[4] vss DRAM3TPair
+Xp4x5 wwl[8] rwl[8] wwl[9] rwl[9] wbl[5] rbl[5] vss DRAM3TPair
+Xp4x6 wwl[8] rwl[8] wwl[9] rwl[9] wbl[6] rbl[6] vss DRAM3TPair
+Xp4x7 wwl[8] rwl[8] wwl[9] rwl[9] wbl[7] rbl[7] vss DRAM3TPair
+Xp4x8 wwl[8] rwl[8] wwl[9] rwl[9] wbl[8] rbl[8] vss DRAM3TPair
+Xp4x9 wwl[8] rwl[8] wwl[9] rwl[9] wbl[9] rbl[9] vss DRAM3TPair
+Xp4x10 wwl[8] rwl[8] wwl[9] rwl[9] wbl[10] rbl[10] vss DRAM3TPair
+Xp4x11 wwl[8] rwl[8] wwl[9] rwl[9] wbl[11] rbl[11] vss DRAM3TPair
+Xp4x12 wwl[8] rwl[8] wwl[9] rwl[9] wbl[12] rbl[12] vss DRAM3TPair
+Xp4x13 wwl[8] rwl[8] wwl[9] rwl[9] wbl[13] rbl[13] vss DRAM3TPair
+Xp4x14 wwl[8] rwl[8] wwl[9] rwl[9] wbl[14] rbl[14] vss DRAM3TPair
+Xp4x15 wwl[8] rwl[8] wwl[9] rwl[9] wbl[15] rbl[15] vss DRAM3TPair
+Xp4x16 wwl[8] rwl[8] wwl[9] rwl[9] wbl[16] rbl[16] vss DRAM3TPair
+Xp4x17 wwl[8] rwl[8] wwl[9] rwl[9] wbl[17] rbl[17] vss DRAM3TPair
+Xp4x18 wwl[8] rwl[8] wwl[9] rwl[9] wbl[18] rbl[18] vss DRAM3TPair
+Xp4x19 wwl[8] rwl[8] wwl[9] rwl[9] wbl[19] rbl[19] vss DRAM3TPair
+Xp4x20 wwl[8] rwl[8] wwl[9] rwl[9] wbl[20] rbl[20] vss DRAM3TPair
+Xp4x21 wwl[8] rwl[8] wwl[9] rwl[9] wbl[21] rbl[21] vss DRAM3TPair
+Xp4x22 wwl[8] rwl[8] wwl[9] rwl[9] wbl[22] rbl[22] vss DRAM3TPair
+Xp4x23 wwl[8] rwl[8] wwl[9] rwl[9] wbl[23] rbl[23] vss DRAM3TPair
+Xp4x24 wwl[8] rwl[8] wwl[9] rwl[9] wbl[24] rbl[24] vss DRAM3TPair
+Xp4x25 wwl[8] rwl[8] wwl[9] rwl[9] wbl[25] rbl[25] vss DRAM3TPair
+Xp4x26 wwl[8] rwl[8] wwl[9] rwl[9] wbl[26] rbl[26] vss DRAM3TPair
+Xp4x27 wwl[8] rwl[8] wwl[9] rwl[9] wbl[27] rbl[27] vss DRAM3TPair
+Xp4x28 wwl[8] rwl[8] wwl[9] rwl[9] wbl[28] rbl[28] vss DRAM3TPair
+Xp4x29 wwl[8] rwl[8] wwl[9] rwl[9] wbl[29] rbl[29] vss DRAM3TPair
+Xp4x30 wwl[8] rwl[8] wwl[9] rwl[9] wbl[30] rbl[30] vss DRAM3TPair
+Xp4x31 wwl[8] rwl[8] wwl[9] rwl[9] wbl[31] rbl[31] vss DRAM3TPair
+Xp5x0 wwl[10] rwl[10] wwl[11] rwl[11] wbl[0] rbl[0] vss DRAM3TPair
+Xp5x1 wwl[10] rwl[10] wwl[11] rwl[11] wbl[1] rbl[1] vss DRAM3TPair
+Xp5x2 wwl[10] rwl[10] wwl[11] rwl[11] wbl[2] rbl[2] vss DRAM3TPair
+Xp5x3 wwl[10] rwl[10] wwl[11] rwl[11] wbl[3] rbl[3] vss DRAM3TPair
+Xp5x4 wwl[10] rwl[10] wwl[11] rwl[11] wbl[4] rbl[4] vss DRAM3TPair
+Xp5x5 wwl[10] rwl[10] wwl[11] rwl[11] wbl[5] rbl[5] vss DRAM3TPair
+Xp5x6 wwl[10] rwl[10] wwl[11] rwl[11] wbl[6] rbl[6] vss DRAM3TPair
+Xp5x7 wwl[10] rwl[10] wwl[11] rwl[11] wbl[7] rbl[7] vss DRAM3TPair
+Xp5x8 wwl[10] rwl[10] wwl[11] rwl[11] wbl[8] rbl[8] vss DRAM3TPair
+Xp5x9 wwl[10] rwl[10] wwl[11] rwl[11] wbl[9] rbl[9] vss DRAM3TPair
+Xp5x10 wwl[10] rwl[10] wwl[11] rwl[11] wbl[10] rbl[10] vss DRAM3TPair
+Xp5x11 wwl[10] rwl[10] wwl[11] rwl[11] wbl[11] rbl[11] vss DRAM3TPair
+Xp5x12 wwl[10] rwl[10] wwl[11] rwl[11] wbl[12] rbl[12] vss DRAM3TPair
+Xp5x13 wwl[10] rwl[10] wwl[11] rwl[11] wbl[13] rbl[13] vss DRAM3TPair
+Xp5x14 wwl[10] rwl[10] wwl[11] rwl[11] wbl[14] rbl[14] vss DRAM3TPair
+Xp5x15 wwl[10] rwl[10] wwl[11] rwl[11] wbl[15] rbl[15] vss DRAM3TPair
+Xp5x16 wwl[10] rwl[10] wwl[11] rwl[11] wbl[16] rbl[16] vss DRAM3TPair
+Xp5x17 wwl[10] rwl[10] wwl[11] rwl[11] wbl[17] rbl[17] vss DRAM3TPair
+Xp5x18 wwl[10] rwl[10] wwl[11] rwl[11] wbl[18] rbl[18] vss DRAM3TPair
+Xp5x19 wwl[10] rwl[10] wwl[11] rwl[11] wbl[19] rbl[19] vss DRAM3TPair
+Xp5x20 wwl[10] rwl[10] wwl[11] rwl[11] wbl[20] rbl[20] vss DRAM3TPair
+Xp5x21 wwl[10] rwl[10] wwl[11] rwl[11] wbl[21] rbl[21] vss DRAM3TPair
+Xp5x22 wwl[10] rwl[10] wwl[11] rwl[11] wbl[22] rbl[22] vss DRAM3TPair
+Xp5x23 wwl[10] rwl[10] wwl[11] rwl[11] wbl[23] rbl[23] vss DRAM3TPair
+Xp5x24 wwl[10] rwl[10] wwl[11] rwl[11] wbl[24] rbl[24] vss DRAM3TPair
+Xp5x25 wwl[10] rwl[10] wwl[11] rwl[11] wbl[25] rbl[25] vss DRAM3TPair
+Xp5x26 wwl[10] rwl[10] wwl[11] rwl[11] wbl[26] rbl[26] vss DRAM3TPair
+Xp5x27 wwl[10] rwl[10] wwl[11] rwl[11] wbl[27] rbl[27] vss DRAM3TPair
+Xp5x28 wwl[10] rwl[10] wwl[11] rwl[11] wbl[28] rbl[28] vss DRAM3TPair
+Xp5x29 wwl[10] rwl[10] wwl[11] rwl[11] wbl[29] rbl[29] vss DRAM3TPair
+Xp5x30 wwl[10] rwl[10] wwl[11] rwl[11] wbl[30] rbl[30] vss DRAM3TPair
+Xp5x31 wwl[10] rwl[10] wwl[11] rwl[11] wbl[31] rbl[31] vss DRAM3TPair
+Xp6x0 wwl[12] rwl[12] wwl[13] rwl[13] wbl[0] rbl[0] vss DRAM3TPair
+Xp6x1 wwl[12] rwl[12] wwl[13] rwl[13] wbl[1] rbl[1] vss DRAM3TPair
+Xp6x2 wwl[12] rwl[12] wwl[13] rwl[13] wbl[2] rbl[2] vss DRAM3TPair
+Xp6x3 wwl[12] rwl[12] wwl[13] rwl[13] wbl[3] rbl[3] vss DRAM3TPair
+Xp6x4 wwl[12] rwl[12] wwl[13] rwl[13] wbl[4] rbl[4] vss DRAM3TPair
+Xp6x5 wwl[12] rwl[12] wwl[13] rwl[13] wbl[5] rbl[5] vss DRAM3TPair
+Xp6x6 wwl[12] rwl[12] wwl[13] rwl[13] wbl[6] rbl[6] vss DRAM3TPair
+Xp6x7 wwl[12] rwl[12] wwl[13] rwl[13] wbl[7] rbl[7] vss DRAM3TPair
+Xp6x8 wwl[12] rwl[12] wwl[13] rwl[13] wbl[8] rbl[8] vss DRAM3TPair
+Xp6x9 wwl[12] rwl[12] wwl[13] rwl[13] wbl[9] rbl[9] vss DRAM3TPair
+Xp6x10 wwl[12] rwl[12] wwl[13] rwl[13] wbl[10] rbl[10] vss DRAM3TPair
+Xp6x11 wwl[12] rwl[12] wwl[13] rwl[13] wbl[11] rbl[11] vss DRAM3TPair
+Xp6x12 wwl[12] rwl[12] wwl[13] rwl[13] wbl[12] rbl[12] vss DRAM3TPair
+Xp6x13 wwl[12] rwl[12] wwl[13] rwl[13] wbl[13] rbl[13] vss DRAM3TPair
+Xp6x14 wwl[12] rwl[12] wwl[13] rwl[13] wbl[14] rbl[14] vss DRAM3TPair
+Xp6x15 wwl[12] rwl[12] wwl[13] rwl[13] wbl[15] rbl[15] vss DRAM3TPair
+Xp6x16 wwl[12] rwl[12] wwl[13] rwl[13] wbl[16] rbl[16] vss DRAM3TPair
+Xp6x17 wwl[12] rwl[12] wwl[13] rwl[13] wbl[17] rbl[17] vss DRAM3TPair
+Xp6x18 wwl[12] rwl[12] wwl[13] rwl[13] wbl[18] rbl[18] vss DRAM3TPair
+Xp6x19 wwl[12] rwl[12] wwl[13] rwl[13] wbl[19] rbl[19] vss DRAM3TPair
+Xp6x20 wwl[12] rwl[12] wwl[13] rwl[13] wbl[20] rbl[20] vss DRAM3TPair
+Xp6x21 wwl[12] rwl[12] wwl[13] rwl[13] wbl[21] rbl[21] vss DRAM3TPair
+Xp6x22 wwl[12] rwl[12] wwl[13] rwl[13] wbl[22] rbl[22] vss DRAM3TPair
+Xp6x23 wwl[12] rwl[12] wwl[13] rwl[13] wbl[23] rbl[23] vss DRAM3TPair
+Xp6x24 wwl[12] rwl[12] wwl[13] rwl[13] wbl[24] rbl[24] vss DRAM3TPair
+Xp6x25 wwl[12] rwl[12] wwl[13] rwl[13] wbl[25] rbl[25] vss DRAM3TPair
+Xp6x26 wwl[12] rwl[12] wwl[13] rwl[13] wbl[26] rbl[26] vss DRAM3TPair
+Xp6x27 wwl[12] rwl[12] wwl[13] rwl[13] wbl[27] rbl[27] vss DRAM3TPair
+Xp6x28 wwl[12] rwl[12] wwl[13] rwl[13] wbl[28] rbl[28] vss DRAM3TPair
+Xp6x29 wwl[12] rwl[12] wwl[13] rwl[13] wbl[29] rbl[29] vss DRAM3TPair
+Xp6x30 wwl[12] rwl[12] wwl[13] rwl[13] wbl[30] rbl[30] vss DRAM3TPair
+Xp6x31 wwl[12] rwl[12] wwl[13] rwl[13] wbl[31] rbl[31] vss DRAM3TPair
+Xp7x0 wwl[14] rwl[14] wwl[15] rwl[15] wbl[0] rbl[0] vss DRAM3TPair
+Xp7x1 wwl[14] rwl[14] wwl[15] rwl[15] wbl[1] rbl[1] vss DRAM3TPair
+Xp7x2 wwl[14] rwl[14] wwl[15] rwl[15] wbl[2] rbl[2] vss DRAM3TPair
+Xp7x3 wwl[14] rwl[14] wwl[15] rwl[15] wbl[3] rbl[3] vss DRAM3TPair
+Xp7x4 wwl[14] rwl[14] wwl[15] rwl[15] wbl[4] rbl[4] vss DRAM3TPair
+Xp7x5 wwl[14] rwl[14] wwl[15] rwl[15] wbl[5] rbl[5] vss DRAM3TPair
+Xp7x6 wwl[14] rwl[14] wwl[15] rwl[15] wbl[6] rbl[6] vss DRAM3TPair
+Xp7x7 wwl[14] rwl[14] wwl[15] rwl[15] wbl[7] rbl[7] vss DRAM3TPair
+Xp7x8 wwl[14] rwl[14] wwl[15] rwl[15] wbl[8] rbl[8] vss DRAM3TPair
+Xp7x9 wwl[14] rwl[14] wwl[15] rwl[15] wbl[9] rbl[9] vss DRAM3TPair
+Xp7x10 wwl[14] rwl[14] wwl[15] rwl[15] wbl[10] rbl[10] vss DRAM3TPair
+Xp7x11 wwl[14] rwl[14] wwl[15] rwl[15] wbl[11] rbl[11] vss DRAM3TPair
+Xp7x12 wwl[14] rwl[14] wwl[15] rwl[15] wbl[12] rbl[12] vss DRAM3TPair
+Xp7x13 wwl[14] rwl[14] wwl[15] rwl[15] wbl[13] rbl[13] vss DRAM3TPair
+Xp7x14 wwl[14] rwl[14] wwl[15] rwl[15] wbl[14] rbl[14] vss DRAM3TPair
+Xp7x15 wwl[14] rwl[14] wwl[15] rwl[15] wbl[15] rbl[15] vss DRAM3TPair
+Xp7x16 wwl[14] rwl[14] wwl[15] rwl[15] wbl[16] rbl[16] vss DRAM3TPair
+Xp7x17 wwl[14] rwl[14] wwl[15] rwl[15] wbl[17] rbl[17] vss DRAM3TPair
+Xp7x18 wwl[14] rwl[14] wwl[15] rwl[15] wbl[18] rbl[18] vss DRAM3TPair
+Xp7x19 wwl[14] rwl[14] wwl[15] rwl[15] wbl[19] rbl[19] vss DRAM3TPair
+Xp7x20 wwl[14] rwl[14] wwl[15] rwl[15] wbl[20] rbl[20] vss DRAM3TPair
+Xp7x21 wwl[14] rwl[14] wwl[15] rwl[15] wbl[21] rbl[21] vss DRAM3TPair
+Xp7x22 wwl[14] rwl[14] wwl[15] rwl[15] wbl[22] rbl[22] vss DRAM3TPair
+Xp7x23 wwl[14] rwl[14] wwl[15] rwl[15] wbl[23] rbl[23] vss DRAM3TPair
+Xp7x24 wwl[14] rwl[14] wwl[15] rwl[15] wbl[24] rbl[24] vss DRAM3TPair
+Xp7x25 wwl[14] rwl[14] wwl[15] rwl[15] wbl[25] rbl[25] vss DRAM3TPair
+Xp7x26 wwl[14] rwl[14] wwl[15] rwl[15] wbl[26] rbl[26] vss DRAM3TPair
+Xp7x27 wwl[14] rwl[14] wwl[15] rwl[15] wbl[27] rbl[27] vss DRAM3TPair
+Xp7x28 wwl[14] rwl[14] wwl[15] rwl[15] wbl[28] rbl[28] vss DRAM3TPair
+Xp7x29 wwl[14] rwl[14] wwl[15] rwl[15] wbl[29] rbl[29] vss DRAM3TPair
+Xp7x30 wwl[14] rwl[14] wwl[15] rwl[15] wbl[30] rbl[30] vss DRAM3TPair
+Xp7x31 wwl[14] rwl[14] wwl[15] rwl[15] wbl[31] rbl[31] vss DRAM3TPair
+Xp8x0 wwl[16] rwl[16] wwl[17] rwl[17] wbl[0] rbl[0] vss DRAM3TPair
+Xp8x1 wwl[16] rwl[16] wwl[17] rwl[17] wbl[1] rbl[1] vss DRAM3TPair
+Xp8x2 wwl[16] rwl[16] wwl[17] rwl[17] wbl[2] rbl[2] vss DRAM3TPair
+Xp8x3 wwl[16] rwl[16] wwl[17] rwl[17] wbl[3] rbl[3] vss DRAM3TPair
+Xp8x4 wwl[16] rwl[16] wwl[17] rwl[17] wbl[4] rbl[4] vss DRAM3TPair
+Xp8x5 wwl[16] rwl[16] wwl[17] rwl[17] wbl[5] rbl[5] vss DRAM3TPair
+Xp8x6 wwl[16] rwl[16] wwl[17] rwl[17] wbl[6] rbl[6] vss DRAM3TPair
+Xp8x7 wwl[16] rwl[16] wwl[17] rwl[17] wbl[7] rbl[7] vss DRAM3TPair
+Xp8x8 wwl[16] rwl[16] wwl[17] rwl[17] wbl[8] rbl[8] vss DRAM3TPair
+Xp8x9 wwl[16] rwl[16] wwl[17] rwl[17] wbl[9] rbl[9] vss DRAM3TPair
+Xp8x10 wwl[16] rwl[16] wwl[17] rwl[17] wbl[10] rbl[10] vss DRAM3TPair
+Xp8x11 wwl[16] rwl[16] wwl[17] rwl[17] wbl[11] rbl[11] vss DRAM3TPair
+Xp8x12 wwl[16] rwl[16] wwl[17] rwl[17] wbl[12] rbl[12] vss DRAM3TPair
+Xp8x13 wwl[16] rwl[16] wwl[17] rwl[17] wbl[13] rbl[13] vss DRAM3TPair
+Xp8x14 wwl[16] rwl[16] wwl[17] rwl[17] wbl[14] rbl[14] vss DRAM3TPair
+Xp8x15 wwl[16] rwl[16] wwl[17] rwl[17] wbl[15] rbl[15] vss DRAM3TPair
+Xp8x16 wwl[16] rwl[16] wwl[17] rwl[17] wbl[16] rbl[16] vss DRAM3TPair
+Xp8x17 wwl[16] rwl[16] wwl[17] rwl[17] wbl[17] rbl[17] vss DRAM3TPair
+Xp8x18 wwl[16] rwl[16] wwl[17] rwl[17] wbl[18] rbl[18] vss DRAM3TPair
+Xp8x19 wwl[16] rwl[16] wwl[17] rwl[17] wbl[19] rbl[19] vss DRAM3TPair
+Xp8x20 wwl[16] rwl[16] wwl[17] rwl[17] wbl[20] rbl[20] vss DRAM3TPair
+Xp8x21 wwl[16] rwl[16] wwl[17] rwl[17] wbl[21] rbl[21] vss DRAM3TPair
+Xp8x22 wwl[16] rwl[16] wwl[17] rwl[17] wbl[22] rbl[22] vss DRAM3TPair
+Xp8x23 wwl[16] rwl[16] wwl[17] rwl[17] wbl[23] rbl[23] vss DRAM3TPair
+Xp8x24 wwl[16] rwl[16] wwl[17] rwl[17] wbl[24] rbl[24] vss DRAM3TPair
+Xp8x25 wwl[16] rwl[16] wwl[17] rwl[17] wbl[25] rbl[25] vss DRAM3TPair
+Xp8x26 wwl[16] rwl[16] wwl[17] rwl[17] wbl[26] rbl[26] vss DRAM3TPair
+Xp8x27 wwl[16] rwl[16] wwl[17] rwl[17] wbl[27] rbl[27] vss DRAM3TPair
+Xp8x28 wwl[16] rwl[16] wwl[17] rwl[17] wbl[28] rbl[28] vss DRAM3TPair
+Xp8x29 wwl[16] rwl[16] wwl[17] rwl[17] wbl[29] rbl[29] vss DRAM3TPair
+Xp8x30 wwl[16] rwl[16] wwl[17] rwl[17] wbl[30] rbl[30] vss DRAM3TPair
+Xp8x31 wwl[16] rwl[16] wwl[17] rwl[17] wbl[31] rbl[31] vss DRAM3TPair
+Xp9x0 wwl[18] rwl[18] wwl[19] rwl[19] wbl[0] rbl[0] vss DRAM3TPair
+Xp9x1 wwl[18] rwl[18] wwl[19] rwl[19] wbl[1] rbl[1] vss DRAM3TPair
+Xp9x2 wwl[18] rwl[18] wwl[19] rwl[19] wbl[2] rbl[2] vss DRAM3TPair
+Xp9x3 wwl[18] rwl[18] wwl[19] rwl[19] wbl[3] rbl[3] vss DRAM3TPair
+Xp9x4 wwl[18] rwl[18] wwl[19] rwl[19] wbl[4] rbl[4] vss DRAM3TPair
+Xp9x5 wwl[18] rwl[18] wwl[19] rwl[19] wbl[5] rbl[5] vss DRAM3TPair
+Xp9x6 wwl[18] rwl[18] wwl[19] rwl[19] wbl[6] rbl[6] vss DRAM3TPair
+Xp9x7 wwl[18] rwl[18] wwl[19] rwl[19] wbl[7] rbl[7] vss DRAM3TPair
+Xp9x8 wwl[18] rwl[18] wwl[19] rwl[19] wbl[8] rbl[8] vss DRAM3TPair
+Xp9x9 wwl[18] rwl[18] wwl[19] rwl[19] wbl[9] rbl[9] vss DRAM3TPair
+Xp9x10 wwl[18] rwl[18] wwl[19] rwl[19] wbl[10] rbl[10] vss DRAM3TPair
+Xp9x11 wwl[18] rwl[18] wwl[19] rwl[19] wbl[11] rbl[11] vss DRAM3TPair
+Xp9x12 wwl[18] rwl[18] wwl[19] rwl[19] wbl[12] rbl[12] vss DRAM3TPair
+Xp9x13 wwl[18] rwl[18] wwl[19] rwl[19] wbl[13] rbl[13] vss DRAM3TPair
+Xp9x14 wwl[18] rwl[18] wwl[19] rwl[19] wbl[14] rbl[14] vss DRAM3TPair
+Xp9x15 wwl[18] rwl[18] wwl[19] rwl[19] wbl[15] rbl[15] vss DRAM3TPair
+Xp9x16 wwl[18] rwl[18] wwl[19] rwl[19] wbl[16] rbl[16] vss DRAM3TPair
+Xp9x17 wwl[18] rwl[18] wwl[19] rwl[19] wbl[17] rbl[17] vss DRAM3TPair
+Xp9x18 wwl[18] rwl[18] wwl[19] rwl[19] wbl[18] rbl[18] vss DRAM3TPair
+Xp9x19 wwl[18] rwl[18] wwl[19] rwl[19] wbl[19] rbl[19] vss DRAM3TPair
+Xp9x20 wwl[18] rwl[18] wwl[19] rwl[19] wbl[20] rbl[20] vss DRAM3TPair
+Xp9x21 wwl[18] rwl[18] wwl[19] rwl[19] wbl[21] rbl[21] vss DRAM3TPair
+Xp9x22 wwl[18] rwl[18] wwl[19] rwl[19] wbl[22] rbl[22] vss DRAM3TPair
+Xp9x23 wwl[18] rwl[18] wwl[19] rwl[19] wbl[23] rbl[23] vss DRAM3TPair
+Xp9x24 wwl[18] rwl[18] wwl[19] rwl[19] wbl[24] rbl[24] vss DRAM3TPair
+Xp9x25 wwl[18] rwl[18] wwl[19] rwl[19] wbl[25] rbl[25] vss DRAM3TPair
+Xp9x26 wwl[18] rwl[18] wwl[19] rwl[19] wbl[26] rbl[26] vss DRAM3TPair
+Xp9x27 wwl[18] rwl[18] wwl[19] rwl[19] wbl[27] rbl[27] vss DRAM3TPair
+Xp9x28 wwl[18] rwl[18] wwl[19] rwl[19] wbl[28] rbl[28] vss DRAM3TPair
+Xp9x29 wwl[18] rwl[18] wwl[19] rwl[19] wbl[29] rbl[29] vss DRAM3TPair
+Xp9x30 wwl[18] rwl[18] wwl[19] rwl[19] wbl[30] rbl[30] vss DRAM3TPair
+Xp9x31 wwl[18] rwl[18] wwl[19] rwl[19] wbl[31] rbl[31] vss DRAM3TPair
+Xp10x0 wwl[20] rwl[20] wwl[21] rwl[21] wbl[0] rbl[0] vss DRAM3TPair
+Xp10x1 wwl[20] rwl[20] wwl[21] rwl[21] wbl[1] rbl[1] vss DRAM3TPair
+Xp10x2 wwl[20] rwl[20] wwl[21] rwl[21] wbl[2] rbl[2] vss DRAM3TPair
+Xp10x3 wwl[20] rwl[20] wwl[21] rwl[21] wbl[3] rbl[3] vss DRAM3TPair
+Xp10x4 wwl[20] rwl[20] wwl[21] rwl[21] wbl[4] rbl[4] vss DRAM3TPair
+Xp10x5 wwl[20] rwl[20] wwl[21] rwl[21] wbl[5] rbl[5] vss DRAM3TPair
+Xp10x6 wwl[20] rwl[20] wwl[21] rwl[21] wbl[6] rbl[6] vss DRAM3TPair
+Xp10x7 wwl[20] rwl[20] wwl[21] rwl[21] wbl[7] rbl[7] vss DRAM3TPair
+Xp10x8 wwl[20] rwl[20] wwl[21] rwl[21] wbl[8] rbl[8] vss DRAM3TPair
+Xp10x9 wwl[20] rwl[20] wwl[21] rwl[21] wbl[9] rbl[9] vss DRAM3TPair
+Xp10x10 wwl[20] rwl[20] wwl[21] rwl[21] wbl[10] rbl[10] vss DRAM3TPair
+Xp10x11 wwl[20] rwl[20] wwl[21] rwl[21] wbl[11] rbl[11] vss DRAM3TPair
+Xp10x12 wwl[20] rwl[20] wwl[21] rwl[21] wbl[12] rbl[12] vss DRAM3TPair
+Xp10x13 wwl[20] rwl[20] wwl[21] rwl[21] wbl[13] rbl[13] vss DRAM3TPair
+Xp10x14 wwl[20] rwl[20] wwl[21] rwl[21] wbl[14] rbl[14] vss DRAM3TPair
+Xp10x15 wwl[20] rwl[20] wwl[21] rwl[21] wbl[15] rbl[15] vss DRAM3TPair
+Xp10x16 wwl[20] rwl[20] wwl[21] rwl[21] wbl[16] rbl[16] vss DRAM3TPair
+Xp10x17 wwl[20] rwl[20] wwl[21] rwl[21] wbl[17] rbl[17] vss DRAM3TPair
+Xp10x18 wwl[20] rwl[20] wwl[21] rwl[21] wbl[18] rbl[18] vss DRAM3TPair
+Xp10x19 wwl[20] rwl[20] wwl[21] rwl[21] wbl[19] rbl[19] vss DRAM3TPair
+Xp10x20 wwl[20] rwl[20] wwl[21] rwl[21] wbl[20] rbl[20] vss DRAM3TPair
+Xp10x21 wwl[20] rwl[20] wwl[21] rwl[21] wbl[21] rbl[21] vss DRAM3TPair
+Xp10x22 wwl[20] rwl[20] wwl[21] rwl[21] wbl[22] rbl[22] vss DRAM3TPair
+Xp10x23 wwl[20] rwl[20] wwl[21] rwl[21] wbl[23] rbl[23] vss DRAM3TPair
+Xp10x24 wwl[20] rwl[20] wwl[21] rwl[21] wbl[24] rbl[24] vss DRAM3TPair
+Xp10x25 wwl[20] rwl[20] wwl[21] rwl[21] wbl[25] rbl[25] vss DRAM3TPair
+Xp10x26 wwl[20] rwl[20] wwl[21] rwl[21] wbl[26] rbl[26] vss DRAM3TPair
+Xp10x27 wwl[20] rwl[20] wwl[21] rwl[21] wbl[27] rbl[27] vss DRAM3TPair
+Xp10x28 wwl[20] rwl[20] wwl[21] rwl[21] wbl[28] rbl[28] vss DRAM3TPair
+Xp10x29 wwl[20] rwl[20] wwl[21] rwl[21] wbl[29] rbl[29] vss DRAM3TPair
+Xp10x30 wwl[20] rwl[20] wwl[21] rwl[21] wbl[30] rbl[30] vss DRAM3TPair
+Xp10x31 wwl[20] rwl[20] wwl[21] rwl[21] wbl[31] rbl[31] vss DRAM3TPair
+Xp11x0 wwl[22] rwl[22] wwl[23] rwl[23] wbl[0] rbl[0] vss DRAM3TPair
+Xp11x1 wwl[22] rwl[22] wwl[23] rwl[23] wbl[1] rbl[1] vss DRAM3TPair
+Xp11x2 wwl[22] rwl[22] wwl[23] rwl[23] wbl[2] rbl[2] vss DRAM3TPair
+Xp11x3 wwl[22] rwl[22] wwl[23] rwl[23] wbl[3] rbl[3] vss DRAM3TPair
+Xp11x4 wwl[22] rwl[22] wwl[23] rwl[23] wbl[4] rbl[4] vss DRAM3TPair
+Xp11x5 wwl[22] rwl[22] wwl[23] rwl[23] wbl[5] rbl[5] vss DRAM3TPair
+Xp11x6 wwl[22] rwl[22] wwl[23] rwl[23] wbl[6] rbl[6] vss DRAM3TPair
+Xp11x7 wwl[22] rwl[22] wwl[23] rwl[23] wbl[7] rbl[7] vss DRAM3TPair
+Xp11x8 wwl[22] rwl[22] wwl[23] rwl[23] wbl[8] rbl[8] vss DRAM3TPair
+Xp11x9 wwl[22] rwl[22] wwl[23] rwl[23] wbl[9] rbl[9] vss DRAM3TPair
+Xp11x10 wwl[22] rwl[22] wwl[23] rwl[23] wbl[10] rbl[10] vss DRAM3TPair
+Xp11x11 wwl[22] rwl[22] wwl[23] rwl[23] wbl[11] rbl[11] vss DRAM3TPair
+Xp11x12 wwl[22] rwl[22] wwl[23] rwl[23] wbl[12] rbl[12] vss DRAM3TPair
+Xp11x13 wwl[22] rwl[22] wwl[23] rwl[23] wbl[13] rbl[13] vss DRAM3TPair
+Xp11x14 wwl[22] rwl[22] wwl[23] rwl[23] wbl[14] rbl[14] vss DRAM3TPair
+Xp11x15 wwl[22] rwl[22] wwl[23] rwl[23] wbl[15] rbl[15] vss DRAM3TPair
+Xp11x16 wwl[22] rwl[22] wwl[23] rwl[23] wbl[16] rbl[16] vss DRAM3TPair
+Xp11x17 wwl[22] rwl[22] wwl[23] rwl[23] wbl[17] rbl[17] vss DRAM3TPair
+Xp11x18 wwl[22] rwl[22] wwl[23] rwl[23] wbl[18] rbl[18] vss DRAM3TPair
+Xp11x19 wwl[22] rwl[22] wwl[23] rwl[23] wbl[19] rbl[19] vss DRAM3TPair
+Xp11x20 wwl[22] rwl[22] wwl[23] rwl[23] wbl[20] rbl[20] vss DRAM3TPair
+Xp11x21 wwl[22] rwl[22] wwl[23] rwl[23] wbl[21] rbl[21] vss DRAM3TPair
+Xp11x22 wwl[22] rwl[22] wwl[23] rwl[23] wbl[22] rbl[22] vss DRAM3TPair
+Xp11x23 wwl[22] rwl[22] wwl[23] rwl[23] wbl[23] rbl[23] vss DRAM3TPair
+Xp11x24 wwl[22] rwl[22] wwl[23] rwl[23] wbl[24] rbl[24] vss DRAM3TPair
+Xp11x25 wwl[22] rwl[22] wwl[23] rwl[23] wbl[25] rbl[25] vss DRAM3TPair
+Xp11x26 wwl[22] rwl[22] wwl[23] rwl[23] wbl[26] rbl[26] vss DRAM3TPair
+Xp11x27 wwl[22] rwl[22] wwl[23] rwl[23] wbl[27] rbl[27] vss DRAM3TPair
+Xp11x28 wwl[22] rwl[22] wwl[23] rwl[23] wbl[28] rbl[28] vss DRAM3TPair
+Xp11x29 wwl[22] rwl[22] wwl[23] rwl[23] wbl[29] rbl[29] vss DRAM3TPair
+Xp11x30 wwl[22] rwl[22] wwl[23] rwl[23] wbl[30] rbl[30] vss DRAM3TPair
+Xp11x31 wwl[22] rwl[22] wwl[23] rwl[23] wbl[31] rbl[31] vss DRAM3TPair
+Xp12x0 wwl[24] rwl[24] wwl[25] rwl[25] wbl[0] rbl[0] vss DRAM3TPair
+Xp12x1 wwl[24] rwl[24] wwl[25] rwl[25] wbl[1] rbl[1] vss DRAM3TPair
+Xp12x2 wwl[24] rwl[24] wwl[25] rwl[25] wbl[2] rbl[2] vss DRAM3TPair
+Xp12x3 wwl[24] rwl[24] wwl[25] rwl[25] wbl[3] rbl[3] vss DRAM3TPair
+Xp12x4 wwl[24] rwl[24] wwl[25] rwl[25] wbl[4] rbl[4] vss DRAM3TPair
+Xp12x5 wwl[24] rwl[24] wwl[25] rwl[25] wbl[5] rbl[5] vss DRAM3TPair
+Xp12x6 wwl[24] rwl[24] wwl[25] rwl[25] wbl[6] rbl[6] vss DRAM3TPair
+Xp12x7 wwl[24] rwl[24] wwl[25] rwl[25] wbl[7] rbl[7] vss DRAM3TPair
+Xp12x8 wwl[24] rwl[24] wwl[25] rwl[25] wbl[8] rbl[8] vss DRAM3TPair
+Xp12x9 wwl[24] rwl[24] wwl[25] rwl[25] wbl[9] rbl[9] vss DRAM3TPair
+Xp12x10 wwl[24] rwl[24] wwl[25] rwl[25] wbl[10] rbl[10] vss DRAM3TPair
+Xp12x11 wwl[24] rwl[24] wwl[25] rwl[25] wbl[11] rbl[11] vss DRAM3TPair
+Xp12x12 wwl[24] rwl[24] wwl[25] rwl[25] wbl[12] rbl[12] vss DRAM3TPair
+Xp12x13 wwl[24] rwl[24] wwl[25] rwl[25] wbl[13] rbl[13] vss DRAM3TPair
+Xp12x14 wwl[24] rwl[24] wwl[25] rwl[25] wbl[14] rbl[14] vss DRAM3TPair
+Xp12x15 wwl[24] rwl[24] wwl[25] rwl[25] wbl[15] rbl[15] vss DRAM3TPair
+Xp12x16 wwl[24] rwl[24] wwl[25] rwl[25] wbl[16] rbl[16] vss DRAM3TPair
+Xp12x17 wwl[24] rwl[24] wwl[25] rwl[25] wbl[17] rbl[17] vss DRAM3TPair
+Xp12x18 wwl[24] rwl[24] wwl[25] rwl[25] wbl[18] rbl[18] vss DRAM3TPair
+Xp12x19 wwl[24] rwl[24] wwl[25] rwl[25] wbl[19] rbl[19] vss DRAM3TPair
+Xp12x20 wwl[24] rwl[24] wwl[25] rwl[25] wbl[20] rbl[20] vss DRAM3TPair
+Xp12x21 wwl[24] rwl[24] wwl[25] rwl[25] wbl[21] rbl[21] vss DRAM3TPair
+Xp12x22 wwl[24] rwl[24] wwl[25] rwl[25] wbl[22] rbl[22] vss DRAM3TPair
+Xp12x23 wwl[24] rwl[24] wwl[25] rwl[25] wbl[23] rbl[23] vss DRAM3TPair
+Xp12x24 wwl[24] rwl[24] wwl[25] rwl[25] wbl[24] rbl[24] vss DRAM3TPair
+Xp12x25 wwl[24] rwl[24] wwl[25] rwl[25] wbl[25] rbl[25] vss DRAM3TPair
+Xp12x26 wwl[24] rwl[24] wwl[25] rwl[25] wbl[26] rbl[26] vss DRAM3TPair
+Xp12x27 wwl[24] rwl[24] wwl[25] rwl[25] wbl[27] rbl[27] vss DRAM3TPair
+Xp12x28 wwl[24] rwl[24] wwl[25] rwl[25] wbl[28] rbl[28] vss DRAM3TPair
+Xp12x29 wwl[24] rwl[24] wwl[25] rwl[25] wbl[29] rbl[29] vss DRAM3TPair
+Xp12x30 wwl[24] rwl[24] wwl[25] rwl[25] wbl[30] rbl[30] vss DRAM3TPair
+Xp12x31 wwl[24] rwl[24] wwl[25] rwl[25] wbl[31] rbl[31] vss DRAM3TPair
+Xp13x0 wwl[26] rwl[26] wwl[27] rwl[27] wbl[0] rbl[0] vss DRAM3TPair
+Xp13x1 wwl[26] rwl[26] wwl[27] rwl[27] wbl[1] rbl[1] vss DRAM3TPair
+Xp13x2 wwl[26] rwl[26] wwl[27] rwl[27] wbl[2] rbl[2] vss DRAM3TPair
+Xp13x3 wwl[26] rwl[26] wwl[27] rwl[27] wbl[3] rbl[3] vss DRAM3TPair
+Xp13x4 wwl[26] rwl[26] wwl[27] rwl[27] wbl[4] rbl[4] vss DRAM3TPair
+Xp13x5 wwl[26] rwl[26] wwl[27] rwl[27] wbl[5] rbl[5] vss DRAM3TPair
+Xp13x6 wwl[26] rwl[26] wwl[27] rwl[27] wbl[6] rbl[6] vss DRAM3TPair
+Xp13x7 wwl[26] rwl[26] wwl[27] rwl[27] wbl[7] rbl[7] vss DRAM3TPair
+Xp13x8 wwl[26] rwl[26] wwl[27] rwl[27] wbl[8] rbl[8] vss DRAM3TPair
+Xp13x9 wwl[26] rwl[26] wwl[27] rwl[27] wbl[9] rbl[9] vss DRAM3TPair
+Xp13x10 wwl[26] rwl[26] wwl[27] rwl[27] wbl[10] rbl[10] vss DRAM3TPair
+Xp13x11 wwl[26] rwl[26] wwl[27] rwl[27] wbl[11] rbl[11] vss DRAM3TPair
+Xp13x12 wwl[26] rwl[26] wwl[27] rwl[27] wbl[12] rbl[12] vss DRAM3TPair
+Xp13x13 wwl[26] rwl[26] wwl[27] rwl[27] wbl[13] rbl[13] vss DRAM3TPair
+Xp13x14 wwl[26] rwl[26] wwl[27] rwl[27] wbl[14] rbl[14] vss DRAM3TPair
+Xp13x15 wwl[26] rwl[26] wwl[27] rwl[27] wbl[15] rbl[15] vss DRAM3TPair
+Xp13x16 wwl[26] rwl[26] wwl[27] rwl[27] wbl[16] rbl[16] vss DRAM3TPair
+Xp13x17 wwl[26] rwl[26] wwl[27] rwl[27] wbl[17] rbl[17] vss DRAM3TPair
+Xp13x18 wwl[26] rwl[26] wwl[27] rwl[27] wbl[18] rbl[18] vss DRAM3TPair
+Xp13x19 wwl[26] rwl[26] wwl[27] rwl[27] wbl[19] rbl[19] vss DRAM3TPair
+Xp13x20 wwl[26] rwl[26] wwl[27] rwl[27] wbl[20] rbl[20] vss DRAM3TPair
+Xp13x21 wwl[26] rwl[26] wwl[27] rwl[27] wbl[21] rbl[21] vss DRAM3TPair
+Xp13x22 wwl[26] rwl[26] wwl[27] rwl[27] wbl[22] rbl[22] vss DRAM3TPair
+Xp13x23 wwl[26] rwl[26] wwl[27] rwl[27] wbl[23] rbl[23] vss DRAM3TPair
+Xp13x24 wwl[26] rwl[26] wwl[27] rwl[27] wbl[24] rbl[24] vss DRAM3TPair
+Xp13x25 wwl[26] rwl[26] wwl[27] rwl[27] wbl[25] rbl[25] vss DRAM3TPair
+Xp13x26 wwl[26] rwl[26] wwl[27] rwl[27] wbl[26] rbl[26] vss DRAM3TPair
+Xp13x27 wwl[26] rwl[26] wwl[27] rwl[27] wbl[27] rbl[27] vss DRAM3TPair
+Xp13x28 wwl[26] rwl[26] wwl[27] rwl[27] wbl[28] rbl[28] vss DRAM3TPair
+Xp13x29 wwl[26] rwl[26] wwl[27] rwl[27] wbl[29] rbl[29] vss DRAM3TPair
+Xp13x30 wwl[26] rwl[26] wwl[27] rwl[27] wbl[30] rbl[30] vss DRAM3TPair
+Xp13x31 wwl[26] rwl[26] wwl[27] rwl[27] wbl[31] rbl[31] vss DRAM3TPair
+Xp14x0 wwl[28] rwl[28] wwl[29] rwl[29] wbl[0] rbl[0] vss DRAM3TPair
+Xp14x1 wwl[28] rwl[28] wwl[29] rwl[29] wbl[1] rbl[1] vss DRAM3TPair
+Xp14x2 wwl[28] rwl[28] wwl[29] rwl[29] wbl[2] rbl[2] vss DRAM3TPair
+Xp14x3 wwl[28] rwl[28] wwl[29] rwl[29] wbl[3] rbl[3] vss DRAM3TPair
+Xp14x4 wwl[28] rwl[28] wwl[29] rwl[29] wbl[4] rbl[4] vss DRAM3TPair
+Xp14x5 wwl[28] rwl[28] wwl[29] rwl[29] wbl[5] rbl[5] vss DRAM3TPair
+Xp14x6 wwl[28] rwl[28] wwl[29] rwl[29] wbl[6] rbl[6] vss DRAM3TPair
+Xp14x7 wwl[28] rwl[28] wwl[29] rwl[29] wbl[7] rbl[7] vss DRAM3TPair
+Xp14x8 wwl[28] rwl[28] wwl[29] rwl[29] wbl[8] rbl[8] vss DRAM3TPair
+Xp14x9 wwl[28] rwl[28] wwl[29] rwl[29] wbl[9] rbl[9] vss DRAM3TPair
+Xp14x10 wwl[28] rwl[28] wwl[29] rwl[29] wbl[10] rbl[10] vss DRAM3TPair
+Xp14x11 wwl[28] rwl[28] wwl[29] rwl[29] wbl[11] rbl[11] vss DRAM3TPair
+Xp14x12 wwl[28] rwl[28] wwl[29] rwl[29] wbl[12] rbl[12] vss DRAM3TPair
+Xp14x13 wwl[28] rwl[28] wwl[29] rwl[29] wbl[13] rbl[13] vss DRAM3TPair
+Xp14x14 wwl[28] rwl[28] wwl[29] rwl[29] wbl[14] rbl[14] vss DRAM3TPair
+Xp14x15 wwl[28] rwl[28] wwl[29] rwl[29] wbl[15] rbl[15] vss DRAM3TPair
+Xp14x16 wwl[28] rwl[28] wwl[29] rwl[29] wbl[16] rbl[16] vss DRAM3TPair
+Xp14x17 wwl[28] rwl[28] wwl[29] rwl[29] wbl[17] rbl[17] vss DRAM3TPair
+Xp14x18 wwl[28] rwl[28] wwl[29] rwl[29] wbl[18] rbl[18] vss DRAM3TPair
+Xp14x19 wwl[28] rwl[28] wwl[29] rwl[29] wbl[19] rbl[19] vss DRAM3TPair
+Xp14x20 wwl[28] rwl[28] wwl[29] rwl[29] wbl[20] rbl[20] vss DRAM3TPair
+Xp14x21 wwl[28] rwl[28] wwl[29] rwl[29] wbl[21] rbl[21] vss DRAM3TPair
+Xp14x22 wwl[28] rwl[28] wwl[29] rwl[29] wbl[22] rbl[22] vss DRAM3TPair
+Xp14x23 wwl[28] rwl[28] wwl[29] rwl[29] wbl[23] rbl[23] vss DRAM3TPair
+Xp14x24 wwl[28] rwl[28] wwl[29] rwl[29] wbl[24] rbl[24] vss DRAM3TPair
+Xp14x25 wwl[28] rwl[28] wwl[29] rwl[29] wbl[25] rbl[25] vss DRAM3TPair
+Xp14x26 wwl[28] rwl[28] wwl[29] rwl[29] wbl[26] rbl[26] vss DRAM3TPair
+Xp14x27 wwl[28] rwl[28] wwl[29] rwl[29] wbl[27] rbl[27] vss DRAM3TPair
+Xp14x28 wwl[28] rwl[28] wwl[29] rwl[29] wbl[28] rbl[28] vss DRAM3TPair
+Xp14x29 wwl[28] rwl[28] wwl[29] rwl[29] wbl[29] rbl[29] vss DRAM3TPair
+Xp14x30 wwl[28] rwl[28] wwl[29] rwl[29] wbl[30] rbl[30] vss DRAM3TPair
+Xp14x31 wwl[28] rwl[28] wwl[29] rwl[29] wbl[31] rbl[31] vss DRAM3TPair
+Xp15x0 wwl[30] rwl[30] wwl[31] rwl[31] wbl[0] rbl[0] vss DRAM3TPair
+Xp15x1 wwl[30] rwl[30] wwl[31] rwl[31] wbl[1] rbl[1] vss DRAM3TPair
+Xp15x2 wwl[30] rwl[30] wwl[31] rwl[31] wbl[2] rbl[2] vss DRAM3TPair
+Xp15x3 wwl[30] rwl[30] wwl[31] rwl[31] wbl[3] rbl[3] vss DRAM3TPair
+Xp15x4 wwl[30] rwl[30] wwl[31] rwl[31] wbl[4] rbl[4] vss DRAM3TPair
+Xp15x5 wwl[30] rwl[30] wwl[31] rwl[31] wbl[5] rbl[5] vss DRAM3TPair
+Xp15x6 wwl[30] rwl[30] wwl[31] rwl[31] wbl[6] rbl[6] vss DRAM3TPair
+Xp15x7 wwl[30] rwl[30] wwl[31] rwl[31] wbl[7] rbl[7] vss DRAM3TPair
+Xp15x8 wwl[30] rwl[30] wwl[31] rwl[31] wbl[8] rbl[8] vss DRAM3TPair
+Xp15x9 wwl[30] rwl[30] wwl[31] rwl[31] wbl[9] rbl[9] vss DRAM3TPair
+Xp15x10 wwl[30] rwl[30] wwl[31] rwl[31] wbl[10] rbl[10] vss DRAM3TPair
+Xp15x11 wwl[30] rwl[30] wwl[31] rwl[31] wbl[11] rbl[11] vss DRAM3TPair
+Xp15x12 wwl[30] rwl[30] wwl[31] rwl[31] wbl[12] rbl[12] vss DRAM3TPair
+Xp15x13 wwl[30] rwl[30] wwl[31] rwl[31] wbl[13] rbl[13] vss DRAM3TPair
+Xp15x14 wwl[30] rwl[30] wwl[31] rwl[31] wbl[14] rbl[14] vss DRAM3TPair
+Xp15x15 wwl[30] rwl[30] wwl[31] rwl[31] wbl[15] rbl[15] vss DRAM3TPair
+Xp15x16 wwl[30] rwl[30] wwl[31] rwl[31] wbl[16] rbl[16] vss DRAM3TPair
+Xp15x17 wwl[30] rwl[30] wwl[31] rwl[31] wbl[17] rbl[17] vss DRAM3TPair
+Xp15x18 wwl[30] rwl[30] wwl[31] rwl[31] wbl[18] rbl[18] vss DRAM3TPair
+Xp15x19 wwl[30] rwl[30] wwl[31] rwl[31] wbl[19] rbl[19] vss DRAM3TPair
+Xp15x20 wwl[30] rwl[30] wwl[31] rwl[31] wbl[20] rbl[20] vss DRAM3TPair
+Xp15x21 wwl[30] rwl[30] wwl[31] rwl[31] wbl[21] rbl[21] vss DRAM3TPair
+Xp15x22 wwl[30] rwl[30] wwl[31] rwl[31] wbl[22] rbl[22] vss DRAM3TPair
+Xp15x23 wwl[30] rwl[30] wwl[31] rwl[31] wbl[23] rbl[23] vss DRAM3TPair
+Xp15x24 wwl[30] rwl[30] wwl[31] rwl[31] wbl[24] rbl[24] vss DRAM3TPair
+Xp15x25 wwl[30] rwl[30] wwl[31] rwl[31] wbl[25] rbl[25] vss DRAM3TPair
+Xp15x26 wwl[30] rwl[30] wwl[31] rwl[31] wbl[26] rbl[26] vss DRAM3TPair
+Xp15x27 wwl[30] rwl[30] wwl[31] rwl[31] wbl[27] rbl[27] vss DRAM3TPair
+Xp15x28 wwl[30] rwl[30] wwl[31] rwl[31] wbl[28] rbl[28] vss DRAM3TPair
+Xp15x29 wwl[30] rwl[30] wwl[31] rwl[31] wbl[29] rbl[29] vss DRAM3TPair
+Xp15x30 wwl[30] rwl[30] wwl[31] rwl[31] wbl[30] rbl[30] vss DRAM3TPair
+Xp15x31 wwl[30] rwl[30] wwl[31] rwl[31] wbl[31] rbl[31] vss DRAM3TPair
+.ends DRAM3TArray_32X32
+
+.subckt DRAM3TCore_32x32 wwl[0] rwl[0] wwl[1] rwl[1] wwl[2] rwl[2] wwl[3] rwl[3] wwl[4] rwl[4] wwl[5] rwl[5] wwl[6] rwl[6] wwl[7] rwl[7] wwl[8] rwl[8] wwl[9] rwl[9] wwl[10] rwl[10] wwl[11] rwl[11] wwl[12] rwl[12] wwl[13] rwl[13] wwl[14] rwl[14] wwl[15] rwl[15] wwl[16] rwl[16] wwl[17] rwl[17] wwl[18] rwl[18] wwl[19] rwl[19] wwl[20] rwl[20] wwl[21] rwl[21] wwl[22] rwl[22] wwl[23] rwl[23] wwl[24] rwl[24] wwl[25] rwl[25] wwl[26] rwl[26] wwl[27] rwl[27] wwl[28] rwl[28] wwl[29] rwl[29] wwl[30] rwl[30] wwl[31] rwl[31] wbl[0] rbl[0] wbl[1] rbl[1] wbl[2] rbl[2] wbl[3] rbl[3] wbl[4] rbl[4] wbl[5] rbl[5] wbl[6] rbl[6] wbl[7] rbl[7] wbl[8] rbl[8] wbl[9] rbl[9] wbl[10] rbl[10] wbl[11] rbl[11] wbl[12] rbl[12] wbl[13] rbl[13] wbl[14] rbl[14] wbl[15] rbl[15] wbl[16] rbl[16] wbl[17] rbl[17] wbl[18] rbl[18] wbl[19] rbl[19] wbl[20] rbl[20] wbl[21] rbl[21] wbl[22] rbl[22] wbl[23] rbl[23] wbl[24] rbl[24] wbl[25] rbl[25] wbl[26] rbl[26] wbl[27] rbl[27] wbl[28] rbl[28] wbl[29] rbl[29] wbl[30] rbl[30] wbl[31] rbl[31] vss
+Xarray wwl[0] rwl[0] wwl[1] rwl[1] wwl[2] rwl[2] wwl[3] rwl[3] wwl[4] rwl[4] wwl[5] rwl[5] wwl[6] rwl[6] wwl[7] rwl[7] wwl[8] rwl[8] wwl[9] rwl[9] wwl[10] rwl[10] wwl[11] rwl[11] wwl[12] rwl[12] wwl[13] rwl[13] wwl[14] rwl[14] wwl[15] rwl[15] wwl[16] rwl[16] wwl[17] rwl[17] wwl[18] rwl[18] wwl[19] rwl[19] wwl[20] rwl[20] wwl[21] rwl[21] wwl[22] rwl[22] wwl[23] rwl[23] wwl[24] rwl[24] wwl[25] rwl[25] wwl[26] rwl[26] wwl[27] rwl[27] wwl[28] rwl[28] wwl[29] rwl[29] wwl[30] rwl[30] wwl[31] rwl[31] wbl[0] rbl[0] wbl[1] rbl[1] wbl[2] rbl[2] wbl[3] rbl[3] wbl[4] rbl[4] wbl[5] rbl[5] wbl[6] rbl[6] wbl[7] rbl[7] wbl[8] rbl[8] wbl[9] rbl[9] wbl[10] rbl[10] wbl[11] rbl[11] wbl[12] rbl[12] wbl[13] rbl[13] wbl[14] rbl[14] wbl[15] rbl[15] wbl[16] rbl[16] wbl[17] rbl[17] wbl[18] rbl[18] wbl[19] rbl[19] wbl[20] rbl[20] wbl[21] rbl[21] wbl[22] rbl[22] wbl[23] rbl[23] wbl[24] rbl[24] wbl[25] rbl[25] wbl[26] rbl[26] wbl[27] rbl[27] wbl[28] rbl[28] wbl[29] rbl[29] wbl[30] rbl[30] wbl[31] rbl[31] vss DRAM3TArray_32X32
+.ends DRAM3TCore_32x32
+
+
+
+.subckt DRAM3TMacro_32x32 wwl[0] wwl[1] wwl[2] wwl[3] wwl[4] wwl[5] wwl[6] wwl[7] wwl[8] wwl[9] wwl[10] wwl[11] wwl[12] wwl[13] wwl[14] wwl[15] wwl[16] wwl[17] wwl[18] wwl[19] wwl[20] wwl[21] wwl[22] wwl[23] wwl[24] wwl[25] wwl[26] wwl[27] wwl[28] wwl[29] wwl[30] wwl[31] rwl[0] rwl[1] rwl[2] rwl[3] rwl[4] rwl[5] rwl[6] rwl[7] rwl[8] rwl[9] rwl[10] rwl[11] rwl[12] rwl[13] rwl[14] rwl[15] rwl[16] rwl[17] rwl[18] rwl[19] rwl[20] rwl[21] rwl[22] rwl[23] rwl[24] rwl[25] rwl[26] rwl[27] rwl[28] rwl[29] rwl[30] rwl[31] d[0] d[1] d[2] d[3] d[4] d[5] d[6] d[7] d[8] d[9] d[10] d[11] d[12] d[13] d[14] d[15] d[16] d[17] d[18] d[19] d[20] d[21] d[22] d[23] d[24] d[25] d[26] d[27] d[28] d[29] d[30] d[31] q[0] q[1] q[2] q[3] q[4] q[5] q[6] q[7] q[8] q[9] q[10] q[11] q[12] q[13] q[14] q[15] q[16] q[17] q[18] q[19] q[20] q[21] q[22] q[23] q[24] q[25] q[26] q[27] q[28] q[29] q[30] q[31] pre vdd vss
+Xcore wwl[0] rwl[0] wwl[1] rwl[1] wwl[2] rwl[2] wwl[3] rwl[3] wwl[4] rwl[4] wwl[5] rwl[5] wwl[6] rwl[6] wwl[7] rwl[7] wwl[8] rwl[8] wwl[9] rwl[9] wwl[10] rwl[10] wwl[11] rwl[11] wwl[12] rwl[12] wwl[13] rwl[13] wwl[14] rwl[14] wwl[15] rwl[15] wwl[16] rwl[16] wwl[17] rwl[17] wwl[18] rwl[18] wwl[19] rwl[19] wwl[20] rwl[20] wwl[21] rwl[21] wwl[22] rwl[22] wwl[23] rwl[23] wwl[24] rwl[24] wwl[25] rwl[25] wwl[26] rwl[26] wwl[27] rwl[27] wwl[28] rwl[28] wwl[29] rwl[29] wwl[30] rwl[30] wwl[31] rwl[31] wbl[0] rbl[0] wbl[1] rbl[1] wbl[2] rbl[2] wbl[3] rbl[3] wbl[4] rbl[4] wbl[5] rbl[5] wbl[6] rbl[6] wbl[7] rbl[7] wbl[8] rbl[8] wbl[9] rbl[9] wbl[10] rbl[10] wbl[11] rbl[11] wbl[12] rbl[12] wbl[13] rbl[13] wbl[14] rbl[14] wbl[15] rbl[15] wbl[16] rbl[16] wbl[17] rbl[17] wbl[18] rbl[18] wbl[19] rbl[19] wbl[20] rbl[20] wbl[21] rbl[21] wbl[22] rbl[22] wbl[23] rbl[23] wbl[24] rbl[24] wbl[25] rbl[25] wbl[26] rbl[26] wbl[27] rbl[27] wbl[28] rbl[28] wbl[29] rbl[29] wbl[30] rbl[30] wbl[31] rbl[31] vss DRAM3TCore_32x32
+Xpre0 vss pre vss vss vdd vdd rbl[0] sky130_fd_sc_hd__einvp_1
+Xsen0 rbl[0] vss vss vdd vdd q[0] sky130_fd_sc_hd__inv_1
+Xwr0 d[0] vss vss vdd vdd wbl[0] sky130_fd_sc_hd__buf_1
+Xpre1 vss pre vss vss vdd vdd rbl[1] sky130_fd_sc_hd__einvp_1
+Xsen1 rbl[1] vss vss vdd vdd q[1] sky130_fd_sc_hd__inv_1
+Xwr1 d[1] vss vss vdd vdd wbl[1] sky130_fd_sc_hd__buf_1
+Xpre2 vss pre vss vss vdd vdd rbl[2] sky130_fd_sc_hd__einvp_1
+Xsen2 rbl[2] vss vss vdd vdd q[2] sky130_fd_sc_hd__inv_1
+Xwr2 d[2] vss vss vdd vdd wbl[2] sky130_fd_sc_hd__buf_1
+Xpre3 vss pre vss vss vdd vdd rbl[3] sky130_fd_sc_hd__einvp_1
+Xsen3 rbl[3] vss vss vdd vdd q[3] sky130_fd_sc_hd__inv_1
+Xwr3 d[3] vss vss vdd vdd wbl[3] sky130_fd_sc_hd__buf_1
+Xpre4 vss pre vss vss vdd vdd rbl[4] sky130_fd_sc_hd__einvp_1
+Xsen4 rbl[4] vss vss vdd vdd q[4] sky130_fd_sc_hd__inv_1
+Xwr4 d[4] vss vss vdd vdd wbl[4] sky130_fd_sc_hd__buf_1
+Xpre5 vss pre vss vss vdd vdd rbl[5] sky130_fd_sc_hd__einvp_1
+Xsen5 rbl[5] vss vss vdd vdd q[5] sky130_fd_sc_hd__inv_1
+Xwr5 d[5] vss vss vdd vdd wbl[5] sky130_fd_sc_hd__buf_1
+Xpre6 vss pre vss vss vdd vdd rbl[6] sky130_fd_sc_hd__einvp_1
+Xsen6 rbl[6] vss vss vdd vdd q[6] sky130_fd_sc_hd__inv_1
+Xwr6 d[6] vss vss vdd vdd wbl[6] sky130_fd_sc_hd__buf_1
+Xpre7 vss pre vss vss vdd vdd rbl[7] sky130_fd_sc_hd__einvp_1
+Xsen7 rbl[7] vss vss vdd vdd q[7] sky130_fd_sc_hd__inv_1
+Xwr7 d[7] vss vss vdd vdd wbl[7] sky130_fd_sc_hd__buf_1
+Xpre8 vss pre vss vss vdd vdd rbl[8] sky130_fd_sc_hd__einvp_1
+Xsen8 rbl[8] vss vss vdd vdd q[8] sky130_fd_sc_hd__inv_1
+Xwr8 d[8] vss vss vdd vdd wbl[8] sky130_fd_sc_hd__buf_1
+Xpre9 vss pre vss vss vdd vdd rbl[9] sky130_fd_sc_hd__einvp_1
+Xsen9 rbl[9] vss vss vdd vdd q[9] sky130_fd_sc_hd__inv_1
+Xwr9 d[9] vss vss vdd vdd wbl[9] sky130_fd_sc_hd__buf_1
+Xpre10 vss pre vss vss vdd vdd rbl[10] sky130_fd_sc_hd__einvp_1
+Xsen10 rbl[10] vss vss vdd vdd q[10] sky130_fd_sc_hd__inv_1
+Xwr10 d[10] vss vss vdd vdd wbl[10] sky130_fd_sc_hd__buf_1
+Xpre11 vss pre vss vss vdd vdd rbl[11] sky130_fd_sc_hd__einvp_1
+Xsen11 rbl[11] vss vss vdd vdd q[11] sky130_fd_sc_hd__inv_1
+Xwr11 d[11] vss vss vdd vdd wbl[11] sky130_fd_sc_hd__buf_1
+Xpre12 vss pre vss vss vdd vdd rbl[12] sky130_fd_sc_hd__einvp_1
+Xsen12 rbl[12] vss vss vdd vdd q[12] sky130_fd_sc_hd__inv_1
+Xwr12 d[12] vss vss vdd vdd wbl[12] sky130_fd_sc_hd__buf_1
+Xpre13 vss pre vss vss vdd vdd rbl[13] sky130_fd_sc_hd__einvp_1
+Xsen13 rbl[13] vss vss vdd vdd q[13] sky130_fd_sc_hd__inv_1
+Xwr13 d[13] vss vss vdd vdd wbl[13] sky130_fd_sc_hd__buf_1
+Xpre14 vss pre vss vss vdd vdd rbl[14] sky130_fd_sc_hd__einvp_1
+Xsen14 rbl[14] vss vss vdd vdd q[14] sky130_fd_sc_hd__inv_1
+Xwr14 d[14] vss vss vdd vdd wbl[14] sky130_fd_sc_hd__buf_1
+Xpre15 vss pre vss vss vdd vdd rbl[15] sky130_fd_sc_hd__einvp_1
+Xsen15 rbl[15] vss vss vdd vdd q[15] sky130_fd_sc_hd__inv_1
+Xwr15 d[15] vss vss vdd vdd wbl[15] sky130_fd_sc_hd__buf_1
+Xpre16 vss pre vss vss vdd vdd rbl[16] sky130_fd_sc_hd__einvp_1
+Xsen16 rbl[16] vss vss vdd vdd q[16] sky130_fd_sc_hd__inv_1
+Xwr16 d[16] vss vss vdd vdd wbl[16] sky130_fd_sc_hd__buf_1
+Xpre17 vss pre vss vss vdd vdd rbl[17] sky130_fd_sc_hd__einvp_1
+Xsen17 rbl[17] vss vss vdd vdd q[17] sky130_fd_sc_hd__inv_1
+Xwr17 d[17] vss vss vdd vdd wbl[17] sky130_fd_sc_hd__buf_1
+Xpre18 vss pre vss vss vdd vdd rbl[18] sky130_fd_sc_hd__einvp_1
+Xsen18 rbl[18] vss vss vdd vdd q[18] sky130_fd_sc_hd__inv_1
+Xwr18 d[18] vss vss vdd vdd wbl[18] sky130_fd_sc_hd__buf_1
+Xpre19 vss pre vss vss vdd vdd rbl[19] sky130_fd_sc_hd__einvp_1
+Xsen19 rbl[19] vss vss vdd vdd q[19] sky130_fd_sc_hd__inv_1
+Xwr19 d[19] vss vss vdd vdd wbl[19] sky130_fd_sc_hd__buf_1
+Xpre20 vss pre vss vss vdd vdd rbl[20] sky130_fd_sc_hd__einvp_1
+Xsen20 rbl[20] vss vss vdd vdd q[20] sky130_fd_sc_hd__inv_1
+Xwr20 d[20] vss vss vdd vdd wbl[20] sky130_fd_sc_hd__buf_1
+Xpre21 vss pre vss vss vdd vdd rbl[21] sky130_fd_sc_hd__einvp_1
+Xsen21 rbl[21] vss vss vdd vdd q[21] sky130_fd_sc_hd__inv_1
+Xwr21 d[21] vss vss vdd vdd wbl[21] sky130_fd_sc_hd__buf_1
+Xpre22 vss pre vss vss vdd vdd rbl[22] sky130_fd_sc_hd__einvp_1
+Xsen22 rbl[22] vss vss vdd vdd q[22] sky130_fd_sc_hd__inv_1
+Xwr22 d[22] vss vss vdd vdd wbl[22] sky130_fd_sc_hd__buf_1
+Xpre23 vss pre vss vss vdd vdd rbl[23] sky130_fd_sc_hd__einvp_1
+Xsen23 rbl[23] vss vss vdd vdd q[23] sky130_fd_sc_hd__inv_1
+Xwr23 d[23] vss vss vdd vdd wbl[23] sky130_fd_sc_hd__buf_1
+Xpre24 vss pre vss vss vdd vdd rbl[24] sky130_fd_sc_hd__einvp_1
+Xsen24 rbl[24] vss vss vdd vdd q[24] sky130_fd_sc_hd__inv_1
+Xwr24 d[24] vss vss vdd vdd wbl[24] sky130_fd_sc_hd__buf_1
+Xpre25 vss pre vss vss vdd vdd rbl[25] sky130_fd_sc_hd__einvp_1
+Xsen25 rbl[25] vss vss vdd vdd q[25] sky130_fd_sc_hd__inv_1
+Xwr25 d[25] vss vss vdd vdd wbl[25] sky130_fd_sc_hd__buf_1
+Xpre26 vss pre vss vss vdd vdd rbl[26] sky130_fd_sc_hd__einvp_1
+Xsen26 rbl[26] vss vss vdd vdd q[26] sky130_fd_sc_hd__inv_1
+Xwr26 d[26] vss vss vdd vdd wbl[26] sky130_fd_sc_hd__buf_1
+Xpre27 vss pre vss vss vdd vdd rbl[27] sky130_fd_sc_hd__einvp_1
+Xsen27 rbl[27] vss vss vdd vdd q[27] sky130_fd_sc_hd__inv_1
+Xwr27 d[27] vss vss vdd vdd wbl[27] sky130_fd_sc_hd__buf_1
+Xpre28 vss pre vss vss vdd vdd rbl[28] sky130_fd_sc_hd__einvp_1
+Xsen28 rbl[28] vss vss vdd vdd q[28] sky130_fd_sc_hd__inv_1
+Xwr28 d[28] vss vss vdd vdd wbl[28] sky130_fd_sc_hd__buf_1
+Xpre29 vss pre vss vss vdd vdd rbl[29] sky130_fd_sc_hd__einvp_1
+Xsen29 rbl[29] vss vss vdd vdd q[29] sky130_fd_sc_hd__inv_1
+Xwr29 d[29] vss vss vdd vdd wbl[29] sky130_fd_sc_hd__buf_1
+Xpre30 vss pre vss vss vdd vdd rbl[30] sky130_fd_sc_hd__einvp_1
+Xsen30 rbl[30] vss vss vdd vdd q[30] sky130_fd_sc_hd__inv_1
+Xwr30 d[30] vss vss vdd vdd wbl[30] sky130_fd_sc_hd__buf_1
+Xpre31 vss pre vss vss vdd vdd rbl[31] sky130_fd_sc_hd__einvp_1
+Xsen31 rbl[31] vss vss vdd vdd q[31] sky130_fd_sc_hd__inv_1
+Xwr31 d[31] vss vss vdd vdd wbl[31] sky130_fd_sc_hd__buf_1
+.ends DRAM3TMacro_32x32

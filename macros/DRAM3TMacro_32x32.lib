@@ -1,0 +1,55 @@
+library (DRAM3TMacro_32x32) {
+  delay_model : table_lookup ;
+  time_unit : "1ns" ;
+  voltage_unit : "1V" ;
+  current_unit : "1mA" ;
+  capacitive_load_unit (1, pf) ;
+  pulling_resistance_unit : "1kohm" ;
+  leakage_power_unit : "1nW" ;
+  nom_process : 1 ; nom_temperature : 25 ; nom_voltage : 1.8 ;
+  default_max_transition : 1.5 ;
+  input_threshold_pct_rise : 50 ; input_threshold_pct_fall : 50 ;
+  output_threshold_pct_rise : 50 ; output_threshold_pct_fall : 50 ;
+  slew_lower_threshold_pct_rise : 20 ; slew_lower_threshold_pct_fall : 20 ;
+  slew_upper_threshold_pct_rise : 80 ; slew_upper_threshold_pct_fall : 80 ;
+  operating_conditions (tt_025C_1v80) { process : 1 ; temperature : 25 ; voltage : 1.8 ; }
+  default_operating_conditions : tt_025C_1v80 ;
+  voltage_map (vss, 0.0) ;
+  voltage_map (vdd, 1.8) ;
+  type (bus32) { base_type : array ; data_type : bit ; bit_width : 32 ; bit_from : 31 ; bit_to : 0 ; downto : true ; }
+  type (bus32) { base_type : array ; data_type : bit ; bit_width : 32 ; bit_from : 31 ; bit_to : 0 ; downto : true ; }
+  cell (DRAM3TMacro_32x32) {
+    area : 3336.580 ;
+    dont_touch : true ; dont_use : true ;
+    pg_pin (vss) { pg_type : primary_ground ; voltage_name : vss ; }
+    pg_pin (vdd) { pg_type : primary_power ; voltage_name : vdd ; }
+    bus (wwl) {
+      bus_type : bus32 ;
+      direction : input ;
+      related_ground_pin : vss ; related_power_pin : vdd ;
+      capacitance : 0.0276 ;
+    }
+    bus (rwl) {
+      bus_type : bus32 ;
+      direction : input ;
+      related_ground_pin : vss ; related_power_pin : vdd ;
+      capacitance : 0.0276 ;
+    }
+    bus (d) {
+      bus_type : bus32 ;
+      direction : input ;
+      related_ground_pin : vss ; related_power_pin : vdd ;
+      capacitance : 0.0025 ;
+    }
+    bus (q) {
+      bus_type : bus32 ;
+      direction : output ;
+      related_ground_pin : vss ; related_power_pin : vdd ;
+    }
+    pin (pre) {
+      direction : input ;
+      capacitance : 0.0800 ;
+      related_ground_pin : vss ; related_power_pin : vdd ;
+    }
+  }
+}

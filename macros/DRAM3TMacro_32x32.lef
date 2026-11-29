@@ -1,0 +1,1399 @@
+VERSION 5.7 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+MACRO DRAM3TMacro_32x32
+  CLASS BLOCK ;
+  FOREIGN DRAM3TMacro_32x32 -2.500 -6.900 ;
+  ORIGIN 2.500 6.900 ;
+  SIZE 53.300 BY 62.600 ;
+  SYMMETRY X Y ;
+  PIN d[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 2.355 55.200 2.615 55.700 ;
+    END
+  END d[0]
+  PIN d[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 0.145 -6.900 0.405 -6.400 ;
+    END
+  END d[1]
+  PIN d[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 5.115 55.200 5.375 55.700 ;
+    END
+  END d[2]
+  PIN d[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 2.905 -6.900 3.165 -6.400 ;
+    END
+  END d[3]
+  PIN d[4]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 7.875 55.200 8.135 55.700 ;
+    END
+  END d[4]
+  PIN d[5]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 5.665 -6.900 5.925 -6.400 ;
+    END
+  END d[5]
+  PIN d[6]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 10.635 55.200 10.895 55.700 ;
+    END
+  END d[6]
+  PIN d[7]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 8.425 -6.900 8.685 -6.400 ;
+    END
+  END d[7]
+  PIN d[8]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 14.775 55.200 15.035 55.700 ;
+    END
+  END d[8]
+  PIN d[9]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 12.565 -6.900 12.825 -6.400 ;
+    END
+  END d[9]
+  PIN d[10]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 17.535 55.200 17.795 55.700 ;
+    END
+  END d[10]
+  PIN d[11]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 15.325 -6.900 15.585 -6.400 ;
+    END
+  END d[11]
+  PIN d[12]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 20.295 55.200 20.555 55.700 ;
+    END
+  END d[12]
+  PIN d[13]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 18.085 -6.900 18.345 -6.400 ;
+    END
+  END d[13]
+  PIN d[14]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 23.055 55.200 23.315 55.700 ;
+    END
+  END d[14]
+  PIN d[15]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 20.845 -6.900 21.105 -6.400 ;
+    END
+  END d[15]
+  PIN d[16]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 27.195 55.200 27.455 55.700 ;
+    END
+  END d[16]
+  PIN d[17]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 24.985 -6.900 25.245 -6.400 ;
+    END
+  END d[17]
+  PIN d[18]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 29.955 55.200 30.215 55.700 ;
+    END
+  END d[18]
+  PIN d[19]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 27.745 -6.900 28.005 -6.400 ;
+    END
+  END d[19]
+  PIN d[20]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 32.715 55.200 32.975 55.700 ;
+    END
+  END d[20]
+  PIN d[21]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 30.505 -6.900 30.765 -6.400 ;
+    END
+  END d[21]
+  PIN d[22]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 35.475 55.200 35.735 55.700 ;
+    END
+  END d[22]
+  PIN d[23]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 33.265 -6.900 33.525 -6.400 ;
+    END
+  END d[23]
+  PIN d[24]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 39.615 55.200 39.875 55.700 ;
+    END
+  END d[24]
+  PIN d[25]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 37.405 -6.900 37.665 -6.400 ;
+    END
+  END d[25]
+  PIN d[26]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 42.375 55.200 42.635 55.700 ;
+    END
+  END d[26]
+  PIN d[27]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 40.165 -6.900 40.425 -6.400 ;
+    END
+  END d[27]
+  PIN d[28]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 45.135 55.200 45.395 55.700 ;
+    END
+  END d[28]
+  PIN d[29]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 42.925 -6.900 43.185 -6.400 ;
+    END
+  END d[29]
+  PIN d[30]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 47.895 55.200 48.155 55.700 ;
+    END
+  END d[30]
+  PIN d[31]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 45.685 -6.900 45.945 -6.400 ;
+    END
+  END d[31]
+  PIN pre
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT 0.000 -2.310 49.665 -2.010 ;
+      LAYER met3 ;
+        RECT 0.000 50.810 49.665 51.110 ;
+    END
+  END pre
+  PIN q[0]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 0.365 55.200 0.625 55.700 ;
+    END
+  END q[0]
+  PIN q[1]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 2.135 -6.900 2.395 -6.400 ;
+    END
+  END q[1]
+  PIN q[2]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 3.125 55.200 3.385 55.700 ;
+    END
+  END q[2]
+  PIN q[3]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 4.895 -6.900 5.155 -6.400 ;
+    END
+  END q[3]
+  PIN q[4]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 5.885 55.200 6.145 55.700 ;
+    END
+  END q[4]
+  PIN q[5]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 7.655 -6.900 7.915 -6.400 ;
+    END
+  END q[5]
+  PIN q[6]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 8.645 55.200 8.905 55.700 ;
+    END
+  END q[6]
+  PIN q[7]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 10.415 -6.900 10.675 -6.400 ;
+    END
+  END q[7]
+  PIN q[8]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 12.785 55.200 13.045 55.700 ;
+    END
+  END q[8]
+  PIN q[9]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 14.555 -6.900 14.815 -6.400 ;
+    END
+  END q[9]
+  PIN q[10]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 15.545 55.200 15.805 55.700 ;
+    END
+  END q[10]
+  PIN q[11]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 17.315 -6.900 17.575 -6.400 ;
+    END
+  END q[11]
+  PIN q[12]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 18.305 55.200 18.565 55.700 ;
+    END
+  END q[12]
+  PIN q[13]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 20.075 -6.900 20.335 -6.400 ;
+    END
+  END q[13]
+  PIN q[14]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 21.065 55.200 21.325 55.700 ;
+    END
+  END q[14]
+  PIN q[15]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 22.835 -6.900 23.095 -6.400 ;
+    END
+  END q[15]
+  PIN q[16]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 25.205 55.200 25.465 55.700 ;
+    END
+  END q[16]
+  PIN q[17]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 26.975 -6.900 27.235 -6.400 ;
+    END
+  END q[17]
+  PIN q[18]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 27.965 55.200 28.225 55.700 ;
+    END
+  END q[18]
+  PIN q[19]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 29.735 -6.900 29.995 -6.400 ;
+    END
+  END q[19]
+  PIN q[20]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 30.725 55.200 30.985 55.700 ;
+    END
+  END q[20]
+  PIN q[21]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 32.495 -6.900 32.755 -6.400 ;
+    END
+  END q[21]
+  PIN q[22]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 33.485 55.200 33.745 55.700 ;
+    END
+  END q[22]
+  PIN q[23]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 35.255 -6.900 35.515 -6.400 ;
+    END
+  END q[23]
+  PIN q[24]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 37.625 55.200 37.885 55.700 ;
+    END
+  END q[24]
+  PIN q[25]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 39.395 -6.900 39.655 -6.400 ;
+    END
+  END q[25]
+  PIN q[26]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 40.385 55.200 40.645 55.700 ;
+    END
+  END q[26]
+  PIN q[27]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 42.155 -6.900 42.415 -6.400 ;
+    END
+  END q[27]
+  PIN q[28]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 43.145 55.200 43.405 55.700 ;
+    END
+  END q[28]
+  PIN q[29]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 44.915 -6.900 45.175 -6.400 ;
+    END
+  END q[29]
+  PIN q[30]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 45.905 55.200 46.165 55.700 ;
+    END
+  END q[30]
+  PIN q[31]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT 47.675 -6.900 47.935 -6.400 ;
+    END
+  END q[31]
+  PIN rwl[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 0.945 -0.335 1.275 ;
+    END
+  END rwl[0]
+  PIN rwl[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 1.775 -0.835 2.105 ;
+    END
+  END rwl[1]
+  PIN rwl[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 3.995 -0.335 4.325 ;
+    END
+  END rwl[2]
+  PIN rwl[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 4.825 -0.835 5.155 ;
+    END
+  END rwl[3]
+  PIN rwl[4]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 7.045 -0.335 7.375 ;
+    END
+  END rwl[4]
+  PIN rwl[5]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 7.875 -0.835 8.205 ;
+    END
+  END rwl[5]
+  PIN rwl[6]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 10.095 -0.335 10.425 ;
+    END
+  END rwl[6]
+  PIN rwl[7]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 10.925 -0.835 11.255 ;
+    END
+  END rwl[7]
+  PIN rwl[8]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 13.145 -0.335 13.475 ;
+    END
+  END rwl[8]
+  PIN rwl[9]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 13.975 -0.835 14.305 ;
+    END
+  END rwl[9]
+  PIN rwl[10]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 16.195 -0.335 16.525 ;
+    END
+  END rwl[10]
+  PIN rwl[11]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 17.025 -0.835 17.355 ;
+    END
+  END rwl[11]
+  PIN rwl[12]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 19.245 -0.335 19.575 ;
+    END
+  END rwl[12]
+  PIN rwl[13]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 20.075 -0.835 20.405 ;
+    END
+  END rwl[13]
+  PIN rwl[14]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 22.295 -0.335 22.625 ;
+    END
+  END rwl[14]
+  PIN rwl[15]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 23.125 -0.835 23.455 ;
+    END
+  END rwl[15]
+  PIN rwl[16]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 25.345 -0.335 25.675 ;
+    END
+  END rwl[16]
+  PIN rwl[17]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 26.175 -0.835 26.505 ;
+    END
+  END rwl[17]
+  PIN rwl[18]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 28.395 -0.335 28.725 ;
+    END
+  END rwl[18]
+  PIN rwl[19]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 29.225 -0.835 29.555 ;
+    END
+  END rwl[19]
+  PIN rwl[20]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 31.445 -0.335 31.775 ;
+    END
+  END rwl[20]
+  PIN rwl[21]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 32.275 -0.835 32.605 ;
+    END
+  END rwl[21]
+  PIN rwl[22]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 34.495 -0.335 34.825 ;
+    END
+  END rwl[22]
+  PIN rwl[23]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 35.325 -0.835 35.655 ;
+    END
+  END rwl[23]
+  PIN rwl[24]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 37.545 -0.335 37.875 ;
+    END
+  END rwl[24]
+  PIN rwl[25]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 38.375 -0.835 38.705 ;
+    END
+  END rwl[25]
+  PIN rwl[26]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 40.595 -0.335 40.925 ;
+    END
+  END rwl[26]
+  PIN rwl[27]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 41.425 -0.835 41.755 ;
+    END
+  END rwl[27]
+  PIN rwl[28]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 43.645 -0.335 43.975 ;
+    END
+  END rwl[28]
+  PIN rwl[29]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 44.475 -0.835 44.805 ;
+    END
+  END rwl[29]
+  PIN rwl[30]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 46.695 -0.335 47.025 ;
+    END
+  END rwl[30]
+  PIN rwl[31]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 47.525 -0.835 47.855 ;
+    END
+  END rwl[31]
+  PIN vdd
+    DIRECTION INOUT ;
+    USE POWER ;
+    SHAPE ABUTMENT ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 -3.760 50.800 -3.280 ;
+      LAYER met3 ;
+        RECT -2.500 52.080 50.800 52.560 ;
+    END
+  END vdd
+  PIN vss
+    DIRECTION INOUT ;
+    USE GROUND ;
+    SHAPE ABUTMENT ;
+    PORT
+      LAYER met2 ;
+        RECT -2.040 0.000 -1.760 48.800 ;
+      LAYER met2 ;
+        RECT 50.060 0.000 50.340 48.800 ;
+      LAYER met3 ;
+        RECT -2.500 -1.040 50.800 -0.560 ;
+      LAYER met3 ;
+        RECT -2.500 -6.480 50.800 -6.000 ;
+      LAYER met3 ;
+        RECT -2.500 49.360 50.800 49.840 ;
+      LAYER met3 ;
+        RECT -2.500 54.800 50.800 55.280 ;
+    END
+  END vss
+  PIN wwl[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 0.235 -0.835 0.565 ;
+    END
+  END wwl[0]
+  PIN wwl[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 2.485 -0.335 2.815 ;
+    END
+  END wwl[1]
+  PIN wwl[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 3.285 -0.835 3.615 ;
+    END
+  END wwl[2]
+  PIN wwl[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 5.535 -0.335 5.865 ;
+    END
+  END wwl[3]
+  PIN wwl[4]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 6.335 -0.835 6.665 ;
+    END
+  END wwl[4]
+  PIN wwl[5]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 8.585 -0.335 8.915 ;
+    END
+  END wwl[5]
+  PIN wwl[6]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 9.385 -0.835 9.715 ;
+    END
+  END wwl[6]
+  PIN wwl[7]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 11.635 -0.335 11.965 ;
+    END
+  END wwl[7]
+  PIN wwl[8]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 12.435 -0.835 12.765 ;
+    END
+  END wwl[8]
+  PIN wwl[9]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 14.685 -0.335 15.015 ;
+    END
+  END wwl[9]
+  PIN wwl[10]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 15.485 -0.835 15.815 ;
+    END
+  END wwl[10]
+  PIN wwl[11]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 17.735 -0.335 18.065 ;
+    END
+  END wwl[11]
+  PIN wwl[12]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 18.535 -0.835 18.865 ;
+    END
+  END wwl[12]
+  PIN wwl[13]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 20.785 -0.335 21.115 ;
+    END
+  END wwl[13]
+  PIN wwl[14]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 21.585 -0.835 21.915 ;
+    END
+  END wwl[14]
+  PIN wwl[15]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 23.835 -0.335 24.165 ;
+    END
+  END wwl[15]
+  PIN wwl[16]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 24.635 -0.835 24.965 ;
+    END
+  END wwl[16]
+  PIN wwl[17]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 26.885 -0.335 27.215 ;
+    END
+  END wwl[17]
+  PIN wwl[18]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 27.685 -0.835 28.015 ;
+    END
+  END wwl[18]
+  PIN wwl[19]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 29.935 -0.335 30.265 ;
+    END
+  END wwl[19]
+  PIN wwl[20]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 30.735 -0.835 31.065 ;
+    END
+  END wwl[20]
+  PIN wwl[21]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 32.985 -0.335 33.315 ;
+    END
+  END wwl[21]
+  PIN wwl[22]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 33.785 -0.835 34.115 ;
+    END
+  END wwl[22]
+  PIN wwl[23]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 36.035 -0.335 36.365 ;
+    END
+  END wwl[23]
+  PIN wwl[24]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 36.835 -0.835 37.165 ;
+    END
+  END wwl[24]
+  PIN wwl[25]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 39.085 -0.335 39.415 ;
+    END
+  END wwl[25]
+  PIN wwl[26]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 39.885 -0.835 40.215 ;
+    END
+  END wwl[26]
+  PIN wwl[27]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 42.135 -0.335 42.465 ;
+    END
+  END wwl[27]
+  PIN wwl[28]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 42.935 -0.835 43.265 ;
+    END
+  END wwl[28]
+  PIN wwl[29]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 45.185 -0.335 45.515 ;
+    END
+  END wwl[29]
+  PIN wwl[30]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 45.985 -0.835 46.315 ;
+    END
+  END wwl[30]
+  PIN wwl[31]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT -2.500 48.235 -0.335 48.565 ;
+    END
+  END wwl[31]
+  OBS
+    LAYER li1 ;
+      RECT -2.500 -6.900 50.800 55.700 ;
+    LAYER met1 ;
+      RECT -2.500 -6.900 50.800 55.700 ;
+    LAYER met2 ;
+      RECT 24.010 -6.425 24.290 -6.055 ;
+      RECT 24.010 -3.705 24.290 -3.335 ;
+      RECT 24.010 -0.985 24.290 -0.615 ;
+      RECT 2.285 -5.205 2.545 48.800 ;
+      RECT 5.045 -5.205 5.305 48.800 ;
+      RECT 7.805 -5.205 8.065 48.800 ;
+      RECT 10.565 -5.205 10.825 48.800 ;
+      RECT 14.705 -5.205 14.965 48.800 ;
+      RECT 17.465 -5.205 17.725 48.800 ;
+      RECT 20.225 -5.205 20.485 48.800 ;
+      RECT 22.985 -5.205 23.245 48.800 ;
+      RECT 27.125 -5.205 27.385 48.800 ;
+      RECT 29.885 -5.205 30.145 48.800 ;
+      RECT 32.645 -5.205 32.905 48.800 ;
+      RECT 35.405 -5.205 35.665 48.800 ;
+      RECT 39.545 -5.205 39.805 48.800 ;
+      RECT 42.305 -5.205 42.565 48.800 ;
+      RECT 45.065 -5.205 45.325 48.800 ;
+      RECT 47.825 -5.205 48.085 48.800 ;
+      RECT 1.595 -4.400 1.855 48.960 ;
+      RECT 4.355 -4.400 4.615 48.960 ;
+      RECT 7.115 -4.400 7.375 48.960 ;
+      RECT 9.875 -4.400 10.135 48.960 ;
+      RECT 14.015 -4.400 14.275 48.960 ;
+      RECT 16.775 -4.400 17.035 48.960 ;
+      RECT 19.535 -4.400 19.795 48.960 ;
+      RECT 22.295 -4.400 22.555 48.960 ;
+      RECT 26.435 -4.400 26.695 48.960 ;
+      RECT 29.195 -4.400 29.455 48.960 ;
+      RECT 31.955 -4.400 32.215 48.960 ;
+      RECT 34.715 -4.400 34.975 48.960 ;
+      RECT 38.855 -4.400 39.115 48.960 ;
+      RECT 41.615 -4.400 41.875 48.960 ;
+      RECT 44.375 -4.400 44.635 48.960 ;
+      RECT 47.135 -4.400 47.395 48.960 ;
+      RECT 24.010 49.415 24.290 49.785 ;
+      RECT 49.360 -2.345 49.640 51.145 ;
+      RECT 24.010 52.135 24.290 52.505 ;
+      RECT 48.660 -3.705 48.940 52.505 ;
+      RECT 0.215 -0.160 0.475 53.200 ;
+      RECT 2.975 -0.160 3.235 53.200 ;
+      RECT 5.735 -0.160 5.995 53.200 ;
+      RECT 8.495 -0.160 8.755 53.200 ;
+      RECT 12.635 -0.160 12.895 53.200 ;
+      RECT 15.395 -0.160 15.655 53.200 ;
+      RECT 18.155 -0.160 18.415 53.200 ;
+      RECT 20.915 -0.160 21.175 53.200 ;
+      RECT 25.055 -0.160 25.315 53.200 ;
+      RECT 27.815 -0.160 28.075 53.200 ;
+      RECT 30.575 -0.160 30.835 53.200 ;
+      RECT 33.335 -0.160 33.595 53.200 ;
+      RECT 37.475 -0.160 37.735 53.200 ;
+      RECT 40.235 -0.160 40.495 53.200 ;
+      RECT 42.995 -0.160 43.255 53.200 ;
+      RECT 45.755 -0.160 46.015 53.200 ;
+      RECT 0.905 0.000 1.165 54.005 ;
+      RECT 3.665 0.000 3.925 54.005 ;
+      RECT 6.425 0.000 6.685 54.005 ;
+      RECT 9.185 0.000 9.445 54.005 ;
+      RECT 13.325 0.000 13.585 54.005 ;
+      RECT 16.085 0.000 16.345 54.005 ;
+      RECT 18.845 0.000 19.105 54.005 ;
+      RECT 21.605 0.000 21.865 54.005 ;
+      RECT 25.745 0.000 26.005 54.005 ;
+      RECT 28.505 0.000 28.765 54.005 ;
+      RECT 31.265 0.000 31.525 54.005 ;
+      RECT 34.025 0.000 34.285 54.005 ;
+      RECT 38.165 0.000 38.425 54.005 ;
+      RECT 40.925 0.000 41.185 54.005 ;
+      RECT 43.685 0.000 43.945 54.005 ;
+      RECT 46.445 0.000 46.705 54.005 ;
+      RECT 24.010 54.855 24.290 55.225 ;
+      RECT 42.325 50.775 42.605 51.145 ;
+      RECT 45.085 50.775 45.365 51.145 ;
+      RECT 47.845 50.775 48.125 51.145 ;
+      RECT 36.430 49.415 36.710 49.785 ;
+      RECT 27.145 50.775 27.425 51.145 ;
+      RECT 36.430 52.135 36.710 52.505 ;
+      RECT 29.905 50.775 30.185 51.145 ;
+      RECT 32.665 50.775 32.945 51.145 ;
+      RECT 35.425 50.775 35.705 51.145 ;
+      RECT 25.205 54.330 25.465 55.200 ;
+      RECT 27.195 53.710 27.455 55.200 ;
+      RECT 27.965 54.330 28.225 55.200 ;
+      RECT 29.955 53.710 30.215 55.200 ;
+      RECT 30.725 54.330 30.985 55.200 ;
+      RECT 32.715 53.710 32.975 55.200 ;
+      RECT 33.485 54.330 33.745 55.200 ;
+      RECT 35.475 53.710 35.735 55.200 ;
+      RECT 37.625 54.330 37.885 55.200 ;
+      RECT 39.615 53.710 39.875 55.200 ;
+      RECT 40.385 54.330 40.645 55.200 ;
+      RECT 42.375 53.710 42.635 55.200 ;
+      RECT 43.145 54.330 43.405 55.200 ;
+      RECT 45.135 53.710 45.395 55.200 ;
+      RECT 45.905 54.330 46.165 55.200 ;
+      RECT 47.895 53.710 48.155 55.200 ;
+      RECT 39.565 50.775 39.845 51.145 ;
+      RECT 36.430 54.855 36.710 55.225 ;
+      RECT 50.060 48.800 50.340 55.240 ;
+      RECT -0.640 42.115 -0.360 42.485 ;
+      RECT -1.140 42.915 -0.860 43.285 ;
+      RECT -0.640 43.625 -0.360 43.995 ;
+      RECT -1.140 44.455 -0.860 44.825 ;
+      RECT -0.640 45.165 -0.360 45.535 ;
+      RECT -1.140 45.965 -0.860 46.335 ;
+      RECT -0.640 46.675 -0.360 47.045 ;
+      RECT -1.140 47.505 -0.860 47.875 ;
+      RECT -0.640 48.215 -0.360 48.585 ;
+      RECT 11.590 49.415 11.870 49.785 ;
+      RECT -1.140 24.615 -0.860 24.985 ;
+      RECT -0.640 25.325 -0.360 25.695 ;
+      RECT 2.305 50.775 2.585 51.145 ;
+      RECT 5.065 50.775 5.345 51.145 ;
+      RECT 7.825 50.775 8.105 51.145 ;
+      RECT 10.585 50.775 10.865 51.145 ;
+      RECT 14.725 50.775 15.005 51.145 ;
+      RECT 17.485 50.775 17.765 51.145 ;
+      RECT 20.245 50.775 20.525 51.145 ;
+      RECT 23.005 50.775 23.285 51.145 ;
+      RECT -1.140 26.155 -0.860 26.525 ;
+      RECT -0.640 26.865 -0.360 27.235 ;
+      RECT -1.140 27.665 -0.860 28.035 ;
+      RECT 0.365 54.330 0.625 55.200 ;
+      RECT 2.355 53.710 2.615 55.200 ;
+      RECT 3.125 54.330 3.385 55.200 ;
+      RECT 5.115 53.710 5.375 55.200 ;
+      RECT 5.885 54.330 6.145 55.200 ;
+      RECT 7.875 53.710 8.135 55.200 ;
+      RECT 8.645 54.330 8.905 55.200 ;
+      RECT 10.635 53.710 10.895 55.200 ;
+      RECT 12.785 54.330 13.045 55.200 ;
+      RECT 14.775 53.710 15.035 55.200 ;
+      RECT 15.545 54.330 15.805 55.200 ;
+      RECT 17.535 53.710 17.795 55.200 ;
+      RECT 18.305 54.330 18.565 55.200 ;
+      RECT 20.295 53.710 20.555 55.200 ;
+      RECT 21.065 54.330 21.325 55.200 ;
+      RECT 23.055 53.710 23.315 55.200 ;
+      RECT -0.640 28.375 -0.360 28.745 ;
+      RECT -1.140 29.205 -0.860 29.575 ;
+      RECT -0.640 29.915 -0.360 30.285 ;
+      RECT -1.140 30.715 -0.860 31.085 ;
+      RECT -0.640 31.425 -0.360 31.795 ;
+      RECT -1.140 32.255 -0.860 32.625 ;
+      RECT 11.590 52.135 11.870 52.505 ;
+      RECT -0.640 32.965 -0.360 33.335 ;
+      RECT -1.140 33.765 -0.860 34.135 ;
+      RECT -0.640 34.475 -0.360 34.845 ;
+      RECT -1.140 35.305 -0.860 35.675 ;
+      RECT -0.640 36.015 -0.360 36.385 ;
+      RECT -1.140 36.815 -0.860 37.185 ;
+      RECT -0.640 37.525 -0.360 37.895 ;
+      RECT -1.140 38.355 -0.860 38.725 ;
+      RECT -0.640 39.065 -0.360 39.435 ;
+      RECT 11.590 54.855 11.870 55.225 ;
+      RECT -1.140 39.865 -0.860 40.235 ;
+      RECT -0.640 40.575 -0.360 40.945 ;
+      RECT -2.040 48.800 -1.760 55.240 ;
+      RECT -1.140 41.405 -0.860 41.775 ;
+      RECT -0.640 7.025 -0.360 7.395 ;
+      RECT -1.140 7.855 -0.860 8.225 ;
+      RECT -0.640 8.565 -0.360 8.935 ;
+      RECT -1.140 9.365 -0.860 9.735 ;
+      RECT -0.640 10.075 -0.360 10.445 ;
+      RECT -1.140 10.905 -0.860 11.275 ;
+      RECT -0.640 11.615 -0.360 11.985 ;
+      RECT -1.140 12.415 -0.860 12.785 ;
+      RECT -0.640 13.125 -0.360 13.495 ;
+      RECT -1.140 13.955 -0.860 14.325 ;
+      RECT -0.640 14.665 -0.360 15.035 ;
+      RECT -1.140 15.465 -0.860 15.835 ;
+      RECT -0.640 16.175 -0.360 16.545 ;
+      RECT -1.140 17.005 -0.860 17.375 ;
+      RECT -0.640 17.715 -0.360 18.085 ;
+      RECT -1.140 18.515 -0.860 18.885 ;
+      RECT -0.640 19.225 -0.360 19.595 ;
+      RECT -1.140 20.055 -0.860 20.425 ;
+      RECT -0.640 20.765 -0.360 21.135 ;
+      RECT -1.140 21.565 -0.860 21.935 ;
+      RECT -0.640 22.275 -0.360 22.645 ;
+      RECT -1.140 23.105 -0.860 23.475 ;
+      RECT -0.640 23.815 -0.360 24.185 ;
+      RECT 4.895 -6.400 5.155 -5.530 ;
+      RECT 7.655 -6.400 7.915 -5.530 ;
+      RECT 10.415 -6.400 10.675 -5.530 ;
+      RECT 14.555 -6.400 14.815 -5.530 ;
+      RECT 17.315 -6.400 17.575 -5.530 ;
+      RECT 20.075 -6.400 20.335 -5.530 ;
+      RECT 22.835 -6.400 23.095 -5.530 ;
+      RECT 0.145 -6.400 0.405 -4.910 ;
+      RECT 2.905 -6.400 3.165 -4.910 ;
+      RECT 5.665 -6.400 5.925 -4.910 ;
+      RECT 8.425 -6.400 8.685 -4.910 ;
+      RECT 12.565 -6.400 12.825 -4.910 ;
+      RECT 15.325 -6.400 15.585 -4.910 ;
+      RECT 18.085 -6.400 18.345 -4.910 ;
+      RECT 20.845 -6.400 21.105 -4.910 ;
+      RECT 11.590 -3.705 11.870 -3.335 ;
+      RECT 11.590 -6.425 11.870 -6.055 ;
+      RECT 0.175 -2.345 0.455 -1.975 ;
+      RECT 2.935 -2.345 3.215 -1.975 ;
+      RECT 5.695 -2.345 5.975 -1.975 ;
+      RECT 8.455 -2.345 8.735 -1.975 ;
+      RECT 12.595 -2.345 12.875 -1.975 ;
+      RECT 15.355 -2.345 15.635 -1.975 ;
+      RECT 18.115 -2.345 18.395 -1.975 ;
+      RECT 20.875 -2.345 21.155 -1.975 ;
+      RECT 11.590 -0.985 11.870 -0.615 ;
+      RECT 2.135 -6.400 2.395 -5.530 ;
+      RECT -2.040 -6.440 -1.760 0.000 ;
+      RECT -1.140 0.215 -0.860 0.585 ;
+      RECT -0.640 0.925 -0.360 1.295 ;
+      RECT -1.140 1.755 -0.860 2.125 ;
+      RECT -0.640 2.465 -0.360 2.835 ;
+      RECT -1.140 3.265 -0.860 3.635 ;
+      RECT -0.640 3.975 -0.360 4.345 ;
+      RECT -1.140 4.805 -0.860 5.175 ;
+      RECT -0.640 5.515 -0.360 5.885 ;
+      RECT -1.140 6.315 -0.860 6.685 ;
+      RECT 42.955 -2.345 43.235 -1.975 ;
+      RECT 45.715 -2.345 45.995 -1.975 ;
+      RECT 27.745 -6.400 28.005 -4.910 ;
+      RECT 30.505 -6.400 30.765 -4.910 ;
+      RECT 36.430 -0.985 36.710 -0.615 ;
+      RECT 33.265 -6.400 33.525 -4.910 ;
+      RECT 50.060 -6.440 50.340 0.000 ;
+      RECT 37.405 -6.400 37.665 -4.910 ;
+      RECT 40.165 -6.400 40.425 -4.910 ;
+      RECT 42.925 -6.400 43.185 -4.910 ;
+      RECT 45.685 -6.400 45.945 -4.910 ;
+      RECT 47.675 -6.400 47.935 -5.530 ;
+      RECT 36.430 -6.425 36.710 -6.055 ;
+      RECT 36.430 -3.705 36.710 -3.335 ;
+      RECT 26.975 -6.400 27.235 -5.530 ;
+      RECT 29.735 -6.400 29.995 -5.530 ;
+      RECT 32.495 -6.400 32.755 -5.530 ;
+      RECT 35.255 -6.400 35.515 -5.530 ;
+      RECT 39.395 -6.400 39.655 -5.530 ;
+      RECT 42.155 -6.400 42.415 -5.530 ;
+      RECT 44.915 -6.400 45.175 -5.530 ;
+      RECT 24.985 -6.400 25.245 -4.910 ;
+      RECT 25.015 -2.345 25.295 -1.975 ;
+      RECT 27.775 -2.345 28.055 -1.975 ;
+      RECT 30.535 -2.345 30.815 -1.975 ;
+      RECT 33.295 -2.345 33.575 -1.975 ;
+      RECT 37.435 -2.345 37.715 -1.975 ;
+      RECT 40.195 -2.345 40.475 -1.975 ;
+    LAYER met3 ;
+      RECT 0.150 -2.325 0.480 -2.310 ;
+      RECT 2.910 -2.325 3.240 -2.310 ;
+      RECT 5.670 -2.325 6.000 -2.310 ;
+      RECT 8.430 -2.325 8.760 -2.310 ;
+      RECT 12.570 -2.325 12.900 -2.310 ;
+      RECT 15.330 -2.325 15.660 -2.310 ;
+      RECT 18.090 -2.325 18.420 -2.310 ;
+      RECT 20.850 -2.325 21.180 -2.310 ;
+      RECT 24.990 -2.325 25.320 -2.310 ;
+      RECT 27.750 -2.325 28.080 -2.310 ;
+      RECT 30.510 -2.325 30.840 -2.310 ;
+      RECT 33.270 -2.325 33.600 -2.310 ;
+      RECT 37.410 -2.325 37.740 -2.310 ;
+      RECT 40.170 -2.325 40.500 -2.310 ;
+      RECT 42.930 -2.325 43.260 -2.310 ;
+      RECT 45.690 -2.325 46.020 -2.310 ;
+      RECT 49.335 -2.325 49.665 -2.310 ;
+      RECT 0.150 -2.010 0.480 -1.995 ;
+      RECT 2.910 -2.010 3.240 -1.995 ;
+      RECT 5.670 -2.010 6.000 -1.995 ;
+      RECT 8.430 -2.010 8.760 -1.995 ;
+      RECT 12.570 -2.010 12.900 -1.995 ;
+      RECT 15.330 -2.010 15.660 -1.995 ;
+      RECT 18.090 -2.010 18.420 -1.995 ;
+      RECT 20.850 -2.010 21.180 -1.995 ;
+      RECT 24.990 -2.010 25.320 -1.995 ;
+      RECT 27.750 -2.010 28.080 -1.995 ;
+      RECT 30.510 -2.010 30.840 -1.995 ;
+      RECT 33.270 -2.010 33.600 -1.995 ;
+      RECT 37.410 -2.010 37.740 -1.995 ;
+      RECT 40.170 -2.010 40.500 -1.995 ;
+      RECT 42.930 -2.010 43.260 -1.995 ;
+      RECT 45.690 -2.010 46.020 -1.995 ;
+      RECT 49.335 -2.010 49.665 -1.995 ;
+      RECT 2.280 50.795 2.610 50.810 ;
+      RECT 5.040 50.795 5.370 50.810 ;
+      RECT 7.800 50.795 8.130 50.810 ;
+      RECT 10.560 50.795 10.890 50.810 ;
+      RECT 14.700 50.795 15.030 50.810 ;
+      RECT 17.460 50.795 17.790 50.810 ;
+      RECT 20.220 50.795 20.550 50.810 ;
+      RECT 22.980 50.795 23.310 50.810 ;
+      RECT 27.120 50.795 27.450 50.810 ;
+      RECT 29.880 50.795 30.210 50.810 ;
+      RECT 32.640 50.795 32.970 50.810 ;
+      RECT 35.400 50.795 35.730 50.810 ;
+      RECT 39.540 50.795 39.870 50.810 ;
+      RECT 42.300 50.795 42.630 50.810 ;
+      RECT 45.060 50.795 45.390 50.810 ;
+      RECT 47.820 50.795 48.150 50.810 ;
+      RECT 49.335 50.795 49.665 50.810 ;
+      RECT 2.280 51.110 2.610 51.125 ;
+      RECT 5.040 51.110 5.370 51.125 ;
+      RECT 7.800 51.110 8.130 51.125 ;
+      RECT 10.560 51.110 10.890 51.125 ;
+      RECT 14.700 51.110 15.030 51.125 ;
+      RECT 17.460 51.110 17.790 51.125 ;
+      RECT 20.220 51.110 20.550 51.125 ;
+      RECT 22.980 51.110 23.310 51.125 ;
+      RECT 27.120 51.110 27.450 51.125 ;
+      RECT 29.880 51.110 30.210 51.125 ;
+      RECT 32.640 51.110 32.970 51.125 ;
+      RECT 35.400 51.110 35.730 51.125 ;
+      RECT 39.540 51.110 39.870 51.125 ;
+      RECT 42.300 51.110 42.630 51.125 ;
+      RECT 45.060 51.110 45.390 51.125 ;
+      RECT 47.820 51.110 48.150 51.125 ;
+      RECT 49.335 51.110 49.665 51.125 ;
+  END
+END DRAM3TMacro_32x32
+END LIBRARY
