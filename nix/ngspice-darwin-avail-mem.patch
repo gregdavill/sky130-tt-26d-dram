@@ -1,0 +1,14 @@
+--- a/src/frontend/get_avail_mem_size.c	2026-10-25 14:43:36
++++ b/src/frontend/get_avail_mem_size.c	2026-10-25 14:43:37
+@@ -83,7 +83,10 @@
+     /* Stats in bytes */
+ /*    natural_t mem_used = (vm_stat.active_count + vm_stat.inactive_count +
+                                     vm_stat.wire_count) * pagesize; */
+-    return (unsigned long long)(vm_stat.free_count * pagesize);
++    /* macOS keeps few pages free and reclaims inactive, speculative and purgeable ones on
++       demand: count them, or a busy machine reports almost no memory available */
++    return (unsigned long long)(vm_stat.free_count + vm_stat.inactive_count +
++            vm_stat.speculative_count + vm_stat.purgeable_count) * pagesize;
+ //    natural_t mem_total = mem_used + mem_free;
+ 
+ #elif defined(__unix__) || defined(__unix) || defined(unix)

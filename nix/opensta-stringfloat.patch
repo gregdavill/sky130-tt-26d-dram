@@ -1,0 +1,35 @@
+--- a/util/StringUtil.cc	2026-10-25 15:10:00
++++ b/util/StringUtil.cc	2026-10-25 15:10:00
+@@ -27,6 +27,8 @@
+ #include <algorithm>
+ #include <cctype>
+ #include <charconv>
++#include <cerrno>
++#include <cstdlib>
+ #include <system_error>
+ 
+ namespace sta {
+@@ -51,14 +53,18 @@
+   return true;
+ }
+ 
+-// Wrapper for the absurdly named std::from_chars.
++// strtof instead of std::from_chars: the floating point overloads are unavailable before
++// macOS 26 and fail at run time in the darwin nixpkgs build (every Liberty float rejected).
+ std::pair<float, bool>
+ stringFloat(const std::string &str)
+ {
+-  float value;
+-  auto [ptr, ec] = std::from_chars(str.data(), str.data() + str.size(), value);
+-  if (ec == std::errc()
+-      && *ptr == '\0')
++  if (str.empty())
++    return {0.0, false};
++  char *end;
++  errno = 0;
++  float value = std::strtof(str.c_str(), &end);
++  if (errno == 0
++      && *end == '\0')
+     return {value, true};
+   else
+     return {0.0, false};
