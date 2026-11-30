@@ -3,16 +3,17 @@
 
   run_signoff.py <set> [<set> ...] [-j N]
 
-Sets, at the reset timing (TIMING rwin=4: rwl high 6 clocks = 120 ns at 50 MHz; wwl
-4 clocks); one schematic run peaks at ~3.5 GB, so -j defaults to 5:
+Sets at 50 MHz with the read window of the temperature (TIMING by temperature, RWIN:
+rwl high rwin+2 clocks: 60 ns at 85 C, 120 ns at 27 C, 240 ns at -40 C; wwl 4 clocks);
+one schematic run peaks at ~3.5 GB, so -j defaults to 5:
   pvt     schematic write/read, corners tt ss ff sf fs x -40/27/85 C x 1.62/1.80/1.98 V
   vth     schematic read threshold sweep, same grid
   pex     extracted C netlist, all rows written, corners x temps at 1.8 V + supply extremes
   rcx     extracted R+C netlist, same grid as pex
   mc      schematic Monte Carlo (mismatch, *_mm corners), 1.62 V, -40/85 C, 20 seeds
-  mcvth   read threshold Monte Carlo, same grid
-  mc18    ss/fs mismatch at -40 C 1.8 V, 50 MHz
-  mccold  ss/fs mismatch at -40 C 1.62 V with a 10 MHz clock (100 ns period)
+  mcvth   read threshold Monte Carlo, same grid, 10 seeds
+  mchot   mismatch at 85 C 1.98 V (most '0' bit line leakage), 20 seeds
+  mc18    ss/fs mismatch at -40 C 1.8 V
 Output: out/sim/signoff/<set>.jsonl (one line per run, appended as runs finish)
 """
 import argparse, itertools, json, os, re, subprocess, sys, threading, time, concurrent.futures as cf
@@ -23,6 +24,7 @@ CORNERS = ("tt", "ss", "ff", "sf", "fs")
 TEMPS = (-40, 27, 85)
 VDDS = (1.62, 1.8, 1.98)
 SEEDS = range(1, 21)
+RWIN = {-40: 10, 27: 4, 85: 1}     # TIMING by temperature (docs/info.md)
 MEM_GB = 6.0
 
 def jobs(name):
@@ -35,12 +37,13 @@ def jobs(name):
         for c, t, v in grid:
             yield dict(net=name, corner=c, temp=t, vdd=v, sweep=False)
     elif name in ("mc", "mcvth"):
-        for c, t, s in itertools.product(CORNERS, (-40, 85), SEEDS):
+        seeds = SEEDS if name == "mc" else range(1, 11)
+        for c, t, s in itertools.product(CORNERS, (-40, 85), seeds):
             yield dict(net="sch", corner=c + "_mm", temp=t, vdd=1.62, seed=s, sweep=name == "mcvth")
-    elif name == "mccold":   # the failing cold corners at a 10 MHz clock
-        for c, s in itertools.product(("ss", "fs"), SEEDS):
-            yield dict(net="sch", corner=c + "_mm", temp=-40, vdd=1.62, seed=s, sweep=False, period=100)
-    elif name == "mc18":     # the cold slow corners at the nominal supply, 50 MHz
+    elif name == "mchot":    # most '0' bit line leakage: hot, high supply, mismatch
+        for c, s in itertools.product(CORNERS, SEEDS):
+            yield dict(net="sch", corner=c + "_mm", temp=85, vdd=1.98, seed=s, sweep=False)
+    elif name == "mc18":     # the cold slow corners at the nominal supply
         for c, s in itertools.product(("ss", "fs"), SEEDS):
             yield dict(net="sch", corner=c + "_mm", temp=-40, vdd=1.8, seed=s, sweep=False)
     else:
@@ -69,7 +72,7 @@ def run(name, j):
     wait_memory()
     cmd = [sys.executable, str(ROOT / "sim/signoff/macro_rw.py"), "--net", j["net"],
            "--corner", j["corner"], "--temp", str(j["temp"]), "--vdd", str(j["vdd"]),
-           "--rwin", "4", "--wclk", "4", "--seed", str(j.get("seed", 1))]
+           "--rwin", str(RWIN[int(j["temp"])]), "--wclk", "4", "--seed", str(j.get("seed", 1))]
     if j["sweep"]:
         cmd.append("--sweep")
     if "period" in j:

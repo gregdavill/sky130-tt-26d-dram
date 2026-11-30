@@ -36,6 +36,8 @@ ap.add_argument("--seed", type=int, default=1)
 ap.add_argument("--wclk", type=int, default=4, help="write pulse: wwl high for N clocks")
 ap.add_argument("--bg", default=None, choices=("write", "ic"))
 ap.add_argument("--json", default=None)
+ap.add_argument("--sch", default=None, help="schematic netlist (default macros/DRAM3TMacro_32x32.spi)")
+ap.add_argument("--lvt", default="", help="cell devices to simulate as nfet_01v8_lvt: any of w, a, r (schematic only)")
 ap.add_argument("--keep", action="store_true")
 ap.add_argument("--sweep", action="store_true",
                 help="read threshold: row 20 storage nodes start at 32 levels (schematic)")
@@ -48,7 +50,7 @@ if bg == "ic" and a.net != "sch":
 
 pdk = Path(os.environ.get("PDK_ROOT", ROOT / "pdk"))
 lib = pdk / "sky130A/libs.tech/ngspice/sky130.lib.spice"
-SCH = ROOT / "macros/DRAM3TMacro_32x32.spi"
+SCH = Path(a.sch) if a.sch else ROOT / "macros/DRAM3TMacro_32x32.spi"
 PEX = {"pex": ROOT / "out/pex_macro/DRAM3TMacro_32x32.pex.spice",
        "rcx": ROOT / "out/rcx_macro/DRAM3TMacro_32x32.rcx_red.spice"}
 
@@ -126,9 +128,18 @@ def sn(r, c):
 
 if a.net == "sch":
     txt = SCH.read_text()
+    if a.lvt:
+        # cell devices Xw0/Xa0/Xr0 (and row 1) of DRAM3TPair as low Vt NMOS
+        txt = re.sub(rf"^(X[{a.lvt.replace(',', '')}][01] .*) sky130_fd_pr__nfet_01v8 ",
+                     r"\1 sky130_fd_pr__nfet_01v8_lvt ", txt, flags=re.M)
+        sch = ROOT / f"out/sim/lvt/DRAM3TMacro_32x32_lvt_{a.lvt.replace(',', '')}.spi"
+        sch.parent.mkdir(parents=True, exist_ok=True)
+        sch.write_text(txt)
+    else:
+        sch = SCH
     m = re.search(r"^\.subckt DRAM3TMacro_32x32 (.*?)\n(?!\+)", txt, re.M | re.S)
     ports = m.group(1).replace("\n+", " ").split()
-    inst = [f".include {SCH}", f"xm {' '.join(ports)} DRAM3TMacro_32x32"]
+    inst = [f".include {sch}", f"xm {' '.join(ports)} DRAM3TMacro_32x32"]
     rbl = {c: f"xm.rbl[{c}]" for c in range(COLS)}
 else:
     p = PEX[a.net]
@@ -188,7 +199,7 @@ run
 .end
 """
 work = ROOT / "out/sim/signoff/decks"; work.mkdir(parents=True, exist_ok=True)
-tag = f"{a.net}_{a.corner}_{a.temp:g}C_{V:g}V_T{a.period:g}_w{a.rwin}_wr{a.wclk}_s{a.seed}"
+tag = f"{a.net}_{a.corner}_{a.temp:g}C_{V:g}V_T{a.period:g}_w{a.rwin}_wr{a.wclk}_s{a.seed}{'_lvt' + a.lvt.replace(',', '') if a.lvt else ''}"
 f = work / f"rw_{tag}.sp"
 f.write_text(deck)
 res = subprocess.run(["ngspice", "-b", str(f)], capture_output=True, text=True)
@@ -214,7 +225,7 @@ if a.sweep:
             break
         vth = lv[c]
     zeros_ok = all(vals[f"q1c{c}"] < V/2 for c in range(COLS))
-    out = dict(net=a.net, corner=a.corner, temp=a.temp, vdd=V, period_ns=a.period, rwin=a.rwin,
+    out = dict(net=a.net, lvt=a.lvt, corner=a.corner, temp=a.temp, vdd=V, period_ns=a.period, rwin=a.rwin,
                seed=a.seed, window_ns=(a.rwin + 2)*a.period, sn_read1_min=vth,
                step=(a.sweep_hi - a.sweep_lo)/(COLS - 1), zero_row_ok=zeros_ok)
     line = json.dumps(out); print(line)
@@ -229,7 +240,7 @@ for i, (r, t_rise, t_s) in enumerate(samples):
         (w1 if exp else w0).append(vals[f"b{i}c{c}"])
         if exp and f"t{i}c{c}" in vals:
             tdel.append(vals[f"t{i}c{c}"] - t_rise)
-out = dict(net=a.net, corner=a.corner, temp=a.temp, vdd=V, period_ns=a.period, rwin=a.rwin,
+out = dict(net=a.net, lvt=a.lvt, corner=a.corner, temp=a.temp, vdd=V, period_ns=a.period, rwin=a.rwin,
            seed=a.seed, wclk=a.wclk, bits=nbits, errors=errors,
            rbl1_max=max(w1), rbl0_min=min(w0),           # '1' should be low, '0' high
            read_delay_ns_max=max(tdel)*1e9 if tdel else None,

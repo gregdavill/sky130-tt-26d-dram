@@ -9,7 +9,7 @@ storage node wiring capacitance from the macro extraction (0.39 fF, out/pex_macr
 
 End points come from the sign-off transients (out/sim/signoff/pvt.jsonl, vth.jsonl):
   stored '1': from the written level sn1_min (corner, temp, 1.8 V) down to the read
-              threshold sn_read1_min (same corner/temp at 1.62 V, 120 ns window); hold
+              threshold sn_read1_min (same corner/temp at 1.62 V, read window of the temperature); hold
               with wbl = 0 V (the write bit line idles at the last written data: worst)
   stored '0': from the written level sn0_max up to the same threshold, wbl = vdd
 Mismatch: *_mm corners, one seed per deck (per device, sky130 mismatch models).
@@ -25,6 +25,10 @@ P = "sky130_fd_pr__"
 AD, PD = 0.42*0.29, 0.42 + 2*0.29
 CW = 0.39                     # fF, storage node wiring (extraction)
 VS = np.round(np.arange(1.20, -0.26, -0.02), 3)
+LVT = {"r"}                   # cell devices (w, r, a) drawn as nfet_01v8_lvt (DRAM3TFactory lvt)
+
+def model(dev):
+    return f"{P}nfet_01v8_lvt" if dev in LVT else f"{P}nfet_01v8"
 
 def deck(corner, temp, seed, wbl, vdd=1.8):
     loop = "\n".join(
@@ -38,9 +42,9 @@ def deck(corner, temp, seed, wbl, vdd=1.8):
 vwwl wwl 0 0
 vwbl wbl 0 {wbl}
 vsn sn 0 dc 1.0 ac 1
-xw wbl wwl sn 0 {P}nfet_01v8 w=0.42 l=0.15 ad={AD} pd={PD} as={AD} ps={PD}
-xr x sn 0 0 {P}nfet_01v8 w=0.42 l=0.15 ad={AD} pd={PD} as={AD} ps={PD}
-xa rbl 0 x 0 {P}nfet_01v8 w=0.42 l=0.15 ad={AD} pd={PD} as={AD} ps={PD}
+xw wbl wwl sn 0 {model('w')} w=0.42 l=0.15 ad={AD} pd={PD} as={AD} ps={PD}
+xr x sn 0 0 {model('r')} w=0.42 l=0.15 ad={AD} pd={PD} as={AD} ps={PD}
+xa rbl 0 x 0 {model('a')} w=0.42 l=0.15 ad={AD} pd={PD} as={AD} ps={PD}
 vrbl rbl 0 {vdd}
 cw sn 0 {CW}f
 .control
