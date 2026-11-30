@@ -2,7 +2,7 @@
 project:
   title:        "3T gain cell DRAM"
   author:       "Greg Davill"
-  discord:      ""
+  discord:      "greg.hashtag.9468"
   description:  "1 kbit (32x32) all-NMOS 3T gain cell DRAM with refresh, retention test engine and scope demo"
   language:     "Verilog"
   clock_hz:     50000000
@@ -33,7 +33,7 @@ pinout:
   uio[2]: "addr[2]"
   uio[3]: "addr[3]"
   uio[4]: "write strobe"
-  uio[5]: ""
+  uio[5]: "N/C"
   uio[6]: "busy"
   uio[7]: "trigger"
 
