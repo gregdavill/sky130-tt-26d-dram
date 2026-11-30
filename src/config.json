@@ -15,9 +15,9 @@
     "min_ff_n40C_1v95"
   ],
   "RUN_POST_GRT_DESIGN_REPAIR": 1,
-  "RUN_POST_GRT_RESIZER_TIMING": 1,
+  "RUN_POST_GRT_RESIZER_TIMING": 0,
   "DESIGN_REPAIR_MAX_SLEW_PCT": 20,
-  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 45,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 60,
   "SYNTH_EXCLUDED_CELL_FILE": "dir::no_synth.cells",
   "EXTRA_EXCLUDED_CELLS": [
     "sky130_fd_sc_hd__clkdlybuf4s*",
@@ -63,7 +63,7 @@
         "u_periph.u_dram": {
           "location": [
             104.94,
-            32.46
+            30.38
           ],
           "orientation": "N"
         }
@@ -84,7 +84,7 @@
     0,
     0
   ],
-  "DRT_OPT_ITERS": 30,
+  "DRT_OPT_ITERS": 64,
   "GRT_ADJUSTMENT": 0.15,
   "DECAP_CELLS": [
     "sky130_fd_sc_hd__fill_2",
@@ -133,5 +133,14 @@
     "li1 2.76 108.715 158.24 108.885"
   ],
   "MAGIC_EXT_USE_GDS": true,
-  "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 30
+  "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 50,
+  "SYNTH_STRATEGY": "AREA 0",
+  "CTS_SINK_CLUSTERING_SIZE": 40,
+  "CTS_SINK_CLUSTERING_MAX_DIAMETER": 100,
+  "CTS_CLK_BUFFERS": [
+    "sky130_fd_sc_hd__clkbuf_4",
+    "sky130_fd_sc_hd__clkbuf_2"
+  ],
+  "DESIGN_REPAIR_MAX_CAP_PCT": 20,
+  "DESIGN_REPAIR_BUFFER_INPUT_PORTS": 0
 }
