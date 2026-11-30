@@ -6,8 +6,9 @@
  *   ui_in[7:0]   write data
  *   uio_in[4]    write strobe: a rising edge writes ui_in to the addressed register.
  *                Hold uio_in[3:0] and ui_in steady while the strobe is high and for
- *                three clocks after its rising edge; for a DATA write hold ui_in until
- *                busy is low again (the byte is taken at the write back).
+ *                four clocks after its rising edge (two flop synchroniser + edge
+ *                detect); for a DATA write hold ui_in until busy is low again (the
+ *                byte is taken at the write back).
  *   uio_out[6]   busy (an access, a refresh or the test engine is running)
  *   uio_out[7]   trigger, high for one clock (source: CTRL[2])
  *
@@ -73,10 +74,9 @@ module tt_um_dram3t (
     reg [3:0]    rwin;
     reg [1:0]    t_pat;
     reg [4:0]    t_pause;
-    reg          cmd_wr, cmd_rd, cmd_test, cmd_clr;
 
     // ---------------- timebase: refresh interval and test pause
-    reg [23:0] tb;
+    reg [10:0] tb;
     wire ref_due = &(tb[10:0] | ~((11'd16 << ref_k) - 11'd1));
 
     // ---------------- access engine
@@ -90,6 +90,8 @@ module tt_um_dram3t (
     reg [AW-1:0] row;
     reg [1:0] bsel;          // byte of a user access
     reg [COLS-1:0] wdata;    // drives wbl
+    wire [7:0] wbyte;        // byte of the held row: the read byte or the byte under test
+    reg rb_ld;               // load rbyte from the held row
     reg pre, rwl_on, wwl_on;
     wire [COLS-1:0] rdata;   // sensed: ~rbl
     reg done_user, done_test, tick;
@@ -98,29 +100,26 @@ module tt_um_dram3t (
     reg [AW-1:0] ref_row;
 
     // test engine request
-    reg t_req, t_req_wr;
+    localparam T_IDLE = 3'd0, T_FILL = 3'd1, T_FWAIT = 3'd2, T_PAUSE = 3'd3,
+               T_READ = 3'd4, T_RWAIT = 3'd5, T_CMP = 3'd6;
+    reg [2:0] tstate;
+    reg t_req;
+    wire t_req_wr = (tstate == T_FWAIT);   // t_req is only pending in T_FWAIT (fill) or T_RWAIT (read)
+    // CMD register: the write strobe decoded, one clock earlier than a registered pulse
+    wire cmd_wr   = wr_stb && ra == 4'd2;
+    wire cmd_rd   = wr_stb && ra == 4'd3 && ui_in[1];
+    wire cmd_test = wr_stb && ra == 4'd3 && ui_in[2] && tstate == T_IDLE;
+    wire cmd_clr  = wr_stb && ra == 4'd3 && ui_in[3];
     reg [AW-1:0] trow;
     wire t_hold;             // the test engine compares wdata: no access may start
 
-    function [COLS-1:0] pattern(input [AW-1:0] r);
-        reg [COLS-1:0] p;
-        begin
-            p = r[0] ? {(COLS/2){2'b01}} : {(COLS/2){2'b10}};
-            case (t_pat)
-            2'd0: pattern = {COLS{1'b1}};
-            2'd1: pattern = {COLS{1'b0}};
-            2'd2: pattern = p;
-            default: pattern = ~p;
-            endcase
-        end
-    endfunction
+    // the pattern has one value for the even columns and one for the odd columns
+    wire pat_x = trow[0] ^ t_pat[0];
+    wire [1:0] pat_eo = t_pat[1] ? {~pat_x, pat_x} : {2{~t_pat[0]}};   // {odd, even}
+    wire [COLS-1:0] pat_row = {(COLS/2){pat_eo}};
 
     // row data written back after a refresh or a byte write
     reg [COLS-1:0] wb;
-    always @(*) begin
-        wb = rdata;
-        if (op == OP_RMW) wb[bsel*8 +: 8] = ui_in;   // held by the host while busy
-    end
 
     // arbitration in S_IDLE: user write, user read, refresh, test, continuous read.
     // Refresh goes ahead of the test engine and continuous read, which access the
@@ -138,20 +137,29 @@ module tt_um_dram3t (
     wire take_cr   = !take_uwr && !u_rd_pend && (!ref_pend || fair) && !t_req && cread;
     wire ref_go    = state == S_IDLE && !t_hold && take_ref;
 
+    wire fill = state == S_IDLE && !t_hold && take_test && t_req_wr;
+    wire [7:0] ubyte = fill ? {4{pat_eo}} : ui_in;   // pattern byte or host byte
+    wire [3:0] lane = ({4{op == OP_RMW}} & (4'b1 << bsel)) | {4{fill}};
+    always @(*) begin
+        wb = rdata;
+        if (lane[0]) wb[7:0]   = ubyte;
+        if (lane[1]) wb[15:8]  = ubyte;
+        if (lane[2]) wb[23:16] = ubyte;
+        if (lane[3]) wb[31:24] = ubyte;
+    end
     always @(posedge clk)
-        if (state == S_IDLE && !t_hold && take_test && t_req_wr) wdata <= pattern(trow);
-        else if (state == S_SENSE && (op == OP_REF || op == OP_RMW)) wdata <= wb;
-        else if (state == S_SENSE && who == W_TEST) wdata <= rdata;   // compared in T_CMP
+        if (fill || state == S_SENSE) wdata <= wb;   // every sensed row is held: written back, compared or read out
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            state <= S_IDLE; cnt <= 4'd0; op <= OP_RD; who <= W_USER; row <= 0; bsel <= 2'd0;
+            state <= S_IDLE;
             pre <= 1'b0; rwl_on <= 1'b0; wwl_on <= 1'b0;
             done_user <= 1'b0; done_test <= 1'b0; tick <= 1'b0;
             ref_debt <= 2'd0; ref_row <= 0; u_wr_pend <= 1'b0; u_rd_pend <= 1'b0; fair <= 1'b0;
-            rbyte <= 8'd0;
+            rbyte <= 8'd0; rb_ld <= 1'b0;
         end else begin
-            done_user <= 1'b0; done_test <= 1'b0; tick <= 1'b0;
+            done_user <= 1'b0; done_test <= 1'b0; tick <= 1'b0; rb_ld <= 1'b0;
+            if (rb_ld) rbyte <= wbyte;
             if (cmd_wr) u_wr_pend <= 1'b1;
             if (cmd_rd) u_rd_pend <= 1'b1;
             if (!ref_en) ref_debt <= 2'd0;
@@ -160,46 +168,42 @@ module tt_um_dram3t (
 
             case (state)
             S_IDLE: if (!t_hold) begin
-                cnt <= 4'd0;
                 if (take_uwr) begin
-                    u_wr_pend <= 1'b0; who <= W_USER; op <= OP_RMW; row <= r_row; bsel <= r_byte;
+                    u_wr_pend <= 1'b0;
                     pre <= 1'b1; state <= S_PRE;
                 end else if (take_urd || take_cr) begin
                     if (take_cr) fair <= 1'b0;
-                    u_rd_pend <= 1'b0; who <= take_urd ? W_USER : W_CREAD; op <= OP_RD;
-                    row <= r_row; bsel <= r_byte; pre <= 1'b1; state <= S_PRE;
+                    u_rd_pend <= 1'b0;
+                    pre <= 1'b1; state <= S_PRE;
                 end else if (take_ref) begin
                     fair <= (ref_debt == 2'd3);
-                    who <= W_REF; op <= OP_REF; row <= ref_row;
                     ref_row <= ref_row + 1'b1; pre <= 1'b1; state <= S_PRE;
                 end else if (take_test) begin
                     fair <= 1'b0;
-                    who <= W_TEST; row <= trow;
-                    if (t_req_wr) begin op <= OP_WR; state <= S_WR; end
-                    else begin op <= OP_RD; pre <= 1'b1; state <= S_PRE; end
+                    if (t_req_wr) state <= S_WR;
+                    else begin pre <= 1'b1; state <= S_PRE; end
                 end
             end
             S_PRE: begin
                 pre <= 1'b0; rwl_on <= 1'b1; state <= S_RWL;
             end
             S_RWL: begin
-                cnt <= cnt + 4'd1;
                 if (cnt == rwin) state <= S_SENSE;
             end
             S_SENSE: begin
-                rwl_on <= 1'b0; cnt <= 4'd0;
+                rwl_on <= 1'b0;
                 if (op == OP_REF || op == OP_RMW) begin
                     state <= S_WR;
                     if (op == OP_REF) tick <= 1'b1;
                 end else begin
-                    if (who == W_USER || who == W_CREAD) rbyte <= rdata[bsel*8 +: 8];
+                    if (who == W_USER || who == W_CREAD) rb_ld <= 1'b1;
                     if (who == W_USER) done_user <= 1'b1;
                     if (who == W_TEST) done_test <= 1'b1;
                     state <= S_IDLE;
                 end
             end
             S_WR: begin
-                wwl_on <= 1'b1; cnt <= cnt + 4'd1;
+                wwl_on <= 1'b1;
                 if (cnt == 4'd4) begin wwl_on <= 1'b0; state <= S_WHOLD; end
             end
             S_WHOLD: begin
@@ -216,18 +220,16 @@ module tt_um_dram3t (
     // The check compares the sensed row (held in wdata) one byte per clock: the failing
     // bits are counted and the lowest failing column is kept for the first failure.
     // No access starts during the compare (at most 5 clocks).
-    localparam T_IDLE = 3'd0, T_FILL = 3'd1, T_FWAIT = 3'd2, T_PAUSE = 3'd3,
-               T_READ = 3'd4, T_RWAIT = 3'd5, T_CMP = 3'd6;
-    reg [2:0] tstate;
     reg [1:0] tbyte;
-    reg [10:0] errs;         // cleared by a test start (no reset needed)
+    reg [12:0] errs;         // cleared by a test start (no reset needed); counts the pause timer's upper bits during T_PAUSE
     reg f_valid, t_done;
     reg [AW-1:0] f_row;
     reg [4:0] f_col;
     wire [4:0] t_p = (t_pause > 5'd23) ? 5'd23 : t_pause;
     assign t_hold = (tstate == T_CMP) || (tstate == T_RWAIT && done_test);
-    wire [COLS-1:0] t_exp = pattern(trow);
-    wire [7:0] t_diff = wdata[tbyte*8 +: 8] ^ t_exp[tbyte*8 +: 8];
+    wire [7:0] t_exp8 = {4{pat_eo}};      // every byte of the pattern is the same
+    assign wbyte = wdata[((tstate == T_CMP) ? tbyte : bsel)*8 +: 8];
+    wire [7:0] t_diff = wbyte ^ t_exp8;
 
     function [3:0] popcount8(input [7:0] v);
         integer i;
@@ -244,42 +246,41 @@ module tt_um_dram3t (
         end
     endfunction
 
+    wire pause_end = (t_pause == 5'd0) || (t_p < 5'd11 ? tb[t_p[3:0]] : errs[t_p - 5'd11]);
     wire pause_start = (tstate == T_FWAIT) && done_test && (trow == ROWS-1);
-    always @(posedge clk or negedge rst_n)   // free running; restarted for a test pause
-        if (!rst_n) tb <= 28'd0;
-        else tb <= pause_start ? 24'd0 : tb + 24'd1;
+    always @(posedge clk)   // free running; restarted for a test pause and by reset
+        tb <= (pause_start | ~rst_n) ? 11'd0 : tb + 11'd1;
 
     always @(posedge clk)
-        if (tstate == T_IDLE && cmd_test) errs <= 11'd0;
-        else if (cmd_clr) errs <= 11'd0;
-        else if (tstate == T_CMP) errs <= errs + popcount8(t_diff);
+        if (tstate == T_IDLE && cmd_test) errs <= 13'd0;
+        else if (cmd_clr || pause_start) errs <= 13'd0;
+        else if (tstate == T_PAUSE && pause_end) errs <= 13'd0;
+        else if (tstate == T_PAUSE) errs <= errs + {12'd0, &tb};
+        else if (tstate == T_CMP) errs <= errs + {9'd0, popcount8(t_diff)};
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            tstate <= T_IDLE; trow <= 0; tbyte <= 2'd0; f_valid <= 1'b0; t_done <= 1'b0;
-            f_row <= 0; f_col <= 5'd0; t_req <= 1'b0; t_req_wr <= 1'b0;
+            tstate <= T_IDLE; f_valid <= 1'b0; t_done <= 1'b0;
+            f_row <= 0; f_col <= 5'd0; t_req <= 1'b0;
         end else begin
             if (cmd_clr) begin f_valid <= 1'b0; t_done <= 1'b0; end
             if (state == S_IDLE && !t_hold && take_test) t_req <= 1'b0;
             case (tstate)
             T_IDLE: if (cmd_test) begin
-                f_valid <= 1'b0; t_done <= 1'b0; trow <= 0; tstate <= T_FILL;
+                f_valid <= 1'b0; t_done <= 1'b0; tstate <= T_FILL;
             end
-            T_FILL: begin t_req <= 1'b1; t_req_wr <= 1'b1; tstate <= T_FWAIT; end
+            T_FILL: begin t_req <= 1'b1; tstate <= T_FWAIT; end
             T_FWAIT: if (done_test) begin
-                trow <= trow + 1'b1;
                 tstate <= (trow == ROWS-1) ? T_PAUSE : T_FILL;
             end
-            T_PAUSE: if (t_pause == 5'd0 || tb[t_p]) tstate <= T_READ;
-            T_READ: begin t_req <= 1'b1; t_req_wr <= 1'b0; tstate <= T_RWAIT; end
-            T_RWAIT: if (done_test) begin tbyte <= 2'd0; tstate <= T_CMP; end
+            T_PAUSE: if (pause_end) tstate <= T_READ;
+            T_READ: begin t_req <= 1'b1; tstate <= T_RWAIT; end
+            T_RWAIT: if (done_test) begin tstate <= T_CMP; end
             T_CMP: begin
                 if (!f_valid && |t_diff) begin
                     f_valid <= 1'b1; f_row <= trow; f_col <= {tbyte, lowest8(t_diff)};
                 end
-                tbyte <= tbyte + 2'd1;
                 if (tbyte == 2'd3) begin
-                    trow <= trow + 1'b1;
                     if (trow == ROWS-1) begin t_done <= 1'b1; tstate <= T_IDLE; end
                     else tstate <= T_READ;
                 end
@@ -290,21 +291,43 @@ module tt_um_dram3t (
     end
     wire t_run = (tstate != T_IDLE);
 
+    // datapath registers without reset: each is assigned before it is used
+    always @(posedge clk) begin
+        case (state)
+        S_IDLE: if (!t_hold) begin
+            cnt <= 4'd0;
+            if (take_uwr) begin who <= W_USER; op <= OP_RMW; row <= r_row; bsel <= r_byte; end
+            else if (take_urd || take_cr) begin
+                who <= take_urd ? W_USER : W_CREAD; op <= OP_RD; row <= r_row; bsel <= r_byte;
+            end else if (take_ref) begin who <= W_REF; op <= OP_REF; row <= ref_row; end
+            else if (take_test) begin
+                who <= W_TEST; row <= trow; op <= t_req_wr ? OP_WR : OP_RD;
+            end
+        end
+        S_RWL:   cnt <= cnt + 4'd1;
+        S_SENSE: cnt <= 4'd0;
+        S_WR:    cnt <= cnt + 4'd1;
+        default: ;
+        endcase
+        // test engine row and byte counters
+        if (tstate == T_IDLE && cmd_test) trow <= 0;
+        else if (tstate == T_FWAIT && done_test) trow <= trow + 1'b1;
+        else if (tstate == T_CMP && tbyte == 2'd3) trow <= trow + 1'b1;
+        if (tstate == T_RWAIT && done_test) tbyte <= 2'd0;
+        else if (tstate == T_CMP) tbyte <= tbyte + 2'd1;
+    end
+
     // ---------------- registers
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             r_row <= 0; r_byte <= 2'd0;
             ref_en <= 1'b1; cread <= 1'b0; trig_sel <= 1'b0; ref_k <= 3'd0;
             rwin <= 4'd4; t_pat <= 2'd2; t_pause <= 5'd0;
-            cmd_wr <= 1'b0; cmd_rd <= 1'b0; cmd_test <= 1'b0; cmd_clr <= 1'b0;
         end else begin
-            cmd_wr <= 1'b0; cmd_rd <= 1'b0; cmd_test <= 1'b0; cmd_clr <= 1'b0;
             if (done_user && op == OP_RMW) r_byte <= r_byte + 2'd1;
             if (wr_stb) case (ra)
                 4'd0: r_row <= ui_in[AW-1:0];
                 4'd1: r_byte <= ui_in[1:0];
-                4'd2: cmd_wr <= 1'b1;
-                4'd3: begin cmd_rd <= ui_in[1]; cmd_test <= ui_in[2] & ~t_run; cmd_clr <= ui_in[3]; end
                 4'd5: begin
                     ref_en <= ui_in[0]; cread <= ui_in[1]; trig_sel <= ui_in[2]; ref_k <= ui_in[5:3];
                 end
@@ -315,7 +338,7 @@ module tt_um_dram3t (
         end
     end
 
-    wire busy = (state != S_IDLE) | t_run | u_wr_pend | u_rd_pend;
+    wire busy = (state != S_IDLE) | t_run | u_wr_pend | u_rd_pend | rb_ld;
     reg [7:0] rd_mux;
     always @(*) begin
         case (ra)
