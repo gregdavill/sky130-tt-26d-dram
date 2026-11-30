@@ -38,7 +38,7 @@ SC_GDS = Path(os.environ["PDK_ROOT"]) / "sky130A/libs.ref/sky130_fd_sc_hd/gds/sk
 SC_SPI = Path(os.environ["PDK_ROOT"]) / "sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice"
 
 # ---- geometry shared with c4m.flexmem.dram3t (um)
-BW, BH = 1.38, 1.525          # bit cell
+BW, BH = 1.38, 1.59           # bit cell
 XA, XB = 0.345, 1.035         # wbl / rbl metal2 in a bit column
 TAP_EVERY = 8
 def col_x(c): return c*BW + (c//TAP_EVERY)*BW

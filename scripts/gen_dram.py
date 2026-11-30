@@ -17,12 +17,15 @@ ap.add_argument("--rows", type=int, default=4)
 ap.add_argument("--cols", type=int, default=8)
 ap.add_argument("--cell", default="array", choices=("pair", "array", "block", "core"))
 ap.add_argument("--out", type=Path, default=Path("out/dram"))
+ap.add_argument("--lvt", default="r", choices=("", "r"),
+                help="read stack devices drawn low Vt (DRAM3TFactory lvt)")
 args = ap.parse_args()
 
 lib = _lbry.Library(name="DRAM3T_lib", tech=sky130.tech)
 fab = DRAM3TFactory(
     lib=lib, cktfab=sky130.cktfab, layoutfab=sky130.layoutfab,
     nmos=sky130.tech.primitives["nfet_01v8"],
+    nmos_lvt=sky130.tech.primitives["nfet_01v8_lvt"], lvt=args.lvt,
 )
 if args.cell == "pair":
     top = fab.pair()

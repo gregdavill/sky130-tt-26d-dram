@@ -11,10 +11,10 @@
 .subckt DRAM3TPair wwl[0] rwl[0] wwl[1] rwl[1] wbl rbl vss
 Xw0 wbl wwl[0] sn0 vss sky130_fd_pr__nfet_01v8 l=0.15 w=0.42
 Xa0 rbl rwl[0] x0 vss sky130_fd_pr__nfet_01v8 l=0.15 w=0.42
-Xr0 x0 sn0 vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=0.42
+Xr0 x0 sn0 vss vss sky130_fd_pr__nfet_01v8_lvt l=0.15 w=0.42
 Xw1 wbl wwl[1] sn1 vss sky130_fd_pr__nfet_01v8 l=0.15 w=0.42
 Xa1 rbl rwl[1] x1 vss sky130_fd_pr__nfet_01v8 l=0.15 w=0.42
-Xr1 x1 sn1 vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=0.42
+Xr1 x1 sn1 vss vss sky130_fd_pr__nfet_01v8_lvt l=0.15 w=0.42
 .ends DRAM3TPair
 
 .subckt DRAM3TArray_32X32 wwl[0] rwl[0] wwl[1] rwl[1] wwl[2] rwl[2] wwl[3] rwl[3] wwl[4] rwl[4] wwl[5] rwl[5] wwl[6] rwl[6] wwl[7] rwl[7] wwl[8] rwl[8] wwl[9] rwl[9] wwl[10] rwl[10] wwl[11] rwl[11] wwl[12] rwl[12] wwl[13] rwl[13] wwl[14] rwl[14] wwl[15] rwl[15] wwl[16] rwl[16] wwl[17] rwl[17] wwl[18] rwl[18] wwl[19] rwl[19] wwl[20] rwl[20] wwl[21] rwl[21] wwl[22] rwl[22] wwl[23] rwl[23] wwl[24] rwl[24] wwl[25] rwl[25] wwl[26] rwl[26] wwl[27] rwl[27] wwl[28] rwl[28] wwl[29] rwl[29] wwl[30] rwl[30] wwl[31] rwl[31] wbl[0] rbl[0] wbl[1] rbl[1] wbl[2] rbl[2] wbl[3] rbl[3] wbl[4] rbl[4] wbl[5] rbl[5] wbl[6] rbl[6] wbl[7] rbl[7] wbl[8] rbl[8] wbl[9] rbl[9] wbl[10] rbl[10] wbl[11] rbl[11] wbl[12] rbl[12] wbl[13] rbl[13] wbl[14] rbl[14] wbl[15] rbl[15] wbl[16] rbl[16] wbl[17] rbl[17] wbl[18] rbl[18] wbl[19] rbl[19] wbl[20] rbl[20] wbl[21] rbl[21] wbl[22] rbl[22] wbl[23] rbl[23] wbl[24] rbl[24] wbl[25] rbl[25] wbl[26] rbl[26] wbl[27] rbl[27] wbl[28] rbl[28] wbl[29] rbl[29] wbl[30] rbl[30] wbl[31] rbl[31] vss
