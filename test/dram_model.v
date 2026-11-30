@@ -3,8 +3,8 @@
 // stored '1' reads as '0' once that time has passed since its last write. Reads never
 // disturb a cell. pre precharges rbl and a read of a '1' pulls it down. decayed_reads
 // counts the '1's that read as '0'. RET_MIN is the sign-off worst case (20.8 us, sf
-// mismatch at 85 C); the controller sweeps the array in 10.24 us when idle and in
-// ~15.4 us while the test engine runs (refresh ticks that find one pending are lost).
+// mismatch at 85 C); the controller sweeps the array in 10.24 us at refresh k=0,
+// also while the test engine runs (test_refresh_under_load).
 `timescale 1ns/1ps
 module DRAM3TMacro_32x32 #(parameter ROWS = 32, COLS = 32,
                            parameter real RET_MIN = 20000.0, RET_MAX = 45000.0) (

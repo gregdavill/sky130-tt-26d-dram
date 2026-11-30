@@ -93,7 +93,8 @@ module tt_um_dram3t (
     reg pre, rwl_on, wwl_on;
     wire [COLS-1:0] rdata;   // sensed: ~rbl
     reg done_user, done_test, tick;
-    reg ref_pend, u_wr_pend, u_rd_pend;
+    reg [1:0] ref_debt;      // refresh ticks not yet served (saturates at 3)
+    reg u_wr_pend, u_rd_pend;
     reg [AW-1:0] ref_row;
 
     // test engine request
@@ -121,12 +122,21 @@ module tt_um_dram3t (
         if (op == OP_RMW) wb[bsel*8 +: 8] = ui_in;   // held by the host while busy
     end
 
-    // arbitration in S_IDLE: user write, user read, test, refresh, continuous read
+    // arbitration in S_IDLE: user write, user read, refresh, test, continuous read.
+    // Refresh goes ahead of the test engine and continuous read, which access the
+    // array back to back; user accesses are paced by the host strobe. A refresh takes
+    // rwin+10 clocks, so with a long window (rwin >= 6 at k=0) refresh alone fills the
+    // array: after a refresh that started with the debt saturated, one test or
+    // continuous read access goes first (fair).
+    reg  fair;
+    wire ref_pend  = |ref_debt;
+    wire other     = t_req | cread;
     wire take_uwr  = u_wr_pend;
     wire take_urd  = !take_uwr && u_rd_pend;
-    wire take_test = !take_uwr && !u_rd_pend && t_req;
-    wire take_ref  = !take_uwr && !u_rd_pend && !t_req && ref_pend;
-    wire take_cr   = !take_uwr && !u_rd_pend && !t_req && !ref_pend && cread;
+    wire take_ref  = !take_uwr && !u_rd_pend && ref_pend && !(fair && other);
+    wire take_test = !take_uwr && !u_rd_pend && (!ref_pend || fair) && t_req;
+    wire take_cr   = !take_uwr && !u_rd_pend && (!ref_pend || fair) && !t_req && cread;
+    wire ref_go    = state == S_IDLE && !t_hold && take_ref;
 
     always @(posedge clk)
         if (state == S_IDLE && !t_hold && take_test && t_req_wr) wdata <= pattern(trow);
@@ -138,13 +148,15 @@ module tt_um_dram3t (
             state <= S_IDLE; cnt <= 4'd0; op <= OP_RD; who <= W_USER; row <= 0; bsel <= 2'd0;
             pre <= 1'b0; rwl_on <= 1'b0; wwl_on <= 1'b0;
             done_user <= 1'b0; done_test <= 1'b0; tick <= 1'b0;
-            ref_pend <= 1'b0; ref_row <= 0; u_wr_pend <= 1'b0; u_rd_pend <= 1'b0;
+            ref_debt <= 2'd0; ref_row <= 0; u_wr_pend <= 1'b0; u_rd_pend <= 1'b0; fair <= 1'b0;
             rbyte <= 8'd0;
         end else begin
             done_user <= 1'b0; done_test <= 1'b0; tick <= 1'b0;
             if (cmd_wr) u_wr_pend <= 1'b1;
             if (cmd_rd) u_rd_pend <= 1'b1;
-            if (ref_due && ref_en) ref_pend <= 1'b1;
+            if (!ref_en) ref_debt <= 2'd0;
+            else if (ref_due && !ref_go && ref_debt != 2'd3) ref_debt <= ref_debt + 2'd1;
+            else if (!ref_due && ref_go) ref_debt <= ref_debt - 2'd1;
 
             case (state)
             S_IDLE: if (!t_hold) begin
@@ -153,15 +165,18 @@ module tt_um_dram3t (
                     u_wr_pend <= 1'b0; who <= W_USER; op <= OP_RMW; row <= r_row; bsel <= r_byte;
                     pre <= 1'b1; state <= S_PRE;
                 end else if (take_urd || take_cr) begin
+                    if (take_cr) fair <= 1'b0;
                     u_rd_pend <= 1'b0; who <= take_urd ? W_USER : W_CREAD; op <= OP_RD;
                     row <= r_row; bsel <= r_byte; pre <= 1'b1; state <= S_PRE;
+                end else if (take_ref) begin
+                    fair <= (ref_debt == 2'd3);
+                    who <= W_REF; op <= OP_REF; row <= ref_row;
+                    ref_row <= ref_row + 1'b1; pre <= 1'b1; state <= S_PRE;
                 end else if (take_test) begin
+                    fair <= 1'b0;
                     who <= W_TEST; row <= trow;
                     if (t_req_wr) begin op <= OP_WR; state <= S_WR; end
                     else begin op <= OP_RD; pre <= 1'b1; state <= S_PRE; end
-                end else if (take_ref) begin
-                    ref_pend <= 1'b0; who <= W_REF; op <= OP_REF; row <= ref_row;
-                    ref_row <= ref_row + 1'b1; pre <= 1'b1; state <= S_PRE;
                 end
             end
             S_PRE: begin

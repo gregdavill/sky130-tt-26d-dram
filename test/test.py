@@ -89,13 +89,13 @@ async def start(dut):
     return Host(dut)
 
 
-@cocotb.test()
+@cocotb.test(timeout_time=5, timeout_unit="ms")
 async def test_id(dut):
     host = await start(dut)
     assert await host.rreg(ID) == 0xD3
 
 
-@cocotb.test()
+@cocotb.test(timeout_time=5, timeout_unit="ms")
 async def test_write_read(dut):
     host = await start(dut)
     rows = {3: 0xA5C30FF0, 17: 0xFFFFFFFF, 31: 0x12345678}
@@ -116,7 +116,7 @@ async def test_write_read(dut):
     assert await host.read_row(31) == 0x12345678
 
 
-@cocotb.test()
+@cocotb.test(timeout_time=5, timeout_unit="ms")
 async def test_timing(dut):
     host = await start(dut)
     await host.write_row(3, 0xA5C30FF0)
@@ -125,7 +125,7 @@ async def test_timing(dut):
     assert await host.read_row(3) == 0xA5C30FF0, "read with a longer window"
 
 
-@cocotb.test()
+@cocotb.test(timeout_time=5, timeout_unit="ms")
 async def test_refresh_ticks(dut):
     host = await start(dut)
     await host.wreg(CTRL, REF_EN | TRIG_REF)
@@ -137,7 +137,70 @@ async def test_refresh_ticks(dut):
     assert 55 <= ticks <= 70, f"{ticks} refresh ticks in 20 us, expected ~62"
 
 
-@cocotb.test()
+@cocotb.test(timeout_time=5, timeout_unit="ms")
+async def test_refresh_under_load(dut):
+    host = await start(dut)
+    await host.wreg(CTRL, REF_EN | TRIG_REF)
+    await host.wreg(TCFG, PAT_CHECKER)
+    await host.wreg(CMD, CMD_TEST)
+    ticks, clocks = 0, 0
+    await FallingEdge(dut.clk)
+    while int(dut.uio_out.value) & 0x40:
+        await FallingEdge(dut.clk)
+        clocks += 1
+        ticks += (int(dut.uio_out.value) >> 7) & 1
+    # the test engine accesses the array back to back: refresh keeps its rate
+    # (one row per 16 clocks at k=0) instead of losing ticks behind it
+    dut._log.info(f"{ticks} refreshes in {clocks} clocks of test engine traffic")
+    assert ticks >= clocks // 16 - 2, f"{ticks} refreshes, expected {clocks // 16}"
+
+
+async def test_run_clocks(host, dut, ctrl, timing, limit=60000):
+    await host.wreg(CTRL, ctrl)
+    await host.wreg(TIMING, timing)
+    await host.wreg(TCFG, PAT_CHECKER)
+    await host.wreg(CMD, CMD_TEST)
+    await ClockCycles(dut.clk, 6, rising=False)
+    for n in range(limit):
+        if not int(dut.uio_out.value) & 0x40:
+            return n
+        await FallingEdge(dut.clk)
+    return None
+
+
+@cocotb.test(timeout_time=5, timeout_unit="ms")
+async def test_engine_long_window(dut):
+    # cold setting TIMING=10: a refresh takes rwin+10 = 20 clocks, longer than the
+    # 16 clock refresh period at k=0; the test engine still gets every other slot
+    host = await start(dut)
+    for k in (0, 1):
+        n = await test_run_clocks(host, dut, REF_EN | (k << 3), 10)
+        assert n is not None, f"test engine did not finish at TIMING=10, k={k}"
+        dut._log.info(f"TIMING=10 k={k}: test done in {n} clocks")
+        assert await host.rreg(ERRL) | (await host.rreg(ERRH) << 8) == 0
+
+
+@cocotb.test(timeout_time=5, timeout_unit="ms")
+async def test_cread_long_window(dut):
+    # continuous read keeps following the array at TIMING=10, k=0
+    host = await start(dut)
+    await host.write_row(5, 0x00AB0000)
+    await host.wreg(TIMING, 10)
+    await host.wreg(ROW, 5)
+    await host.wreg(BYTE, 2)
+    await host.wreg(CTRL, REF_EN | CREAD)
+    await Timer(5, unit="us")
+    assert await host.rreg(DATA) == 0xAB
+    await host.wreg(CTRL, REF_EN)
+    await host.wait_idle()
+    await host.write_row(5, 0x00CD0000)
+    await host.wreg(BYTE, 2)
+    await host.wreg(CTRL, REF_EN | CREAD)
+    await Timer(5, unit="us")
+    assert await host.rreg(DATA) == 0xCD, "continuous read stopped updating"
+
+
+@cocotb.test(timeout_time=5, timeout_unit="ms")
 async def test_decay(dut):
     host = await start(dut)
     await host.wreg(CTRL, 0)
@@ -146,7 +209,7 @@ async def test_decay(dut):
     assert await host.read_row(17) == 0, "refresh off: all '1's decay"
 
 
-@cocotb.test()
+@cocotb.test(timeout_time=5, timeout_unit="ms")
 async def test_engine(dut):
     host = await start(dut)
     assert await host.run_test(0, PAT_CHECKER) == 0
@@ -170,7 +233,7 @@ async def test_engine(dut):
     assert await host.run_test(10, PAT_ONES) == 0, "refresh during the pause"
 
 
-@cocotb.test()
+@cocotb.test(timeout_time=5, timeout_unit="ms")
 async def test_continuous_read(dut):
     host = await start(dut)
     await host.write_row(5, 0xDEADBEEF)
