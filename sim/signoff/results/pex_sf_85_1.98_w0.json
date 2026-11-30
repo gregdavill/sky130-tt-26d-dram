@@ -1,0 +1,1 @@
+{"net": "pex", "lvt": "", "corner": "sf", "temp": 85.0, "vdd": 1.98, "period_ns": 20.0, "rwin": 0, "seed": 1, "wclk": 4, "bits": 192, "errors": 0, "rbl1_max": 2.97841e-06, "rbl0_min": 1.18526, "read_delay_ns_max": 0.5100000000001018, "window_ns": 40.0}

@@ -1,1 +1,0 @@
-{"net": "sch", "corner": "fs_mm", "temp": -40.0, "vdd": 1.8, "period_ns": 20.0, "rwin": 10, "seed": 10, "wclk": 4, "bits": 192, "errors": 0, "rbl1_max": 0.564463, "rbl0_min": 1.8414, "read_delay_ns_max": 115.80000000000001, "window_ns": 240.0, "sn1_min": 0.708125, "sn1_max": 0.884038, "sn0_max": -0.0901385, "sn0_min": -0.180754}
